@@ -305,3 +305,25 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 .ct h4 {
   margin: 0;
 }
+.hcopy .serif {
+  font-size: clamp(28px, 5vw, 58px);
+  line-height: 1.12;
+  font-weight: 500;
+}
+
+.hcopy .serif span {
+  display: block;
+  white-space: nowrap;
+}
+
+/* Mobile responsive */
+@media (max-width: 600px) {
+  .hcopy .serif {
+    font-size: clamp(28px, 9vw, 35px);
+    line-height: 1.15;
+  }
+
+  .hcopy .serif span {
+    white-space: normal;
+  }
+}
