@@ -6,8 +6,8 @@
 
   "hero": [
     {"image": "/images/hero1.png"},
-    {"image": "/images/moroccan-bg-1.png"},
-    {"image": "/images/hero1.png"}
+    {"image": "/images/her2.png"},
+    {"image": "/images/her3.png"}
   ],
 
   "stats": [
