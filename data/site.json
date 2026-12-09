@@ -1,0 +1,118 @@
+
+{
+  "phone": "+91 98476 12345",
+  "tel": "+919847612345",
+  "whatsapp": "919847612345",
+
+  "hero": [
+    {"image": "/images/hero1.png"},
+    {"image": "/images/moroccan-bg-1.png"},
+    {"image": "/images/hero1.png"}
+  ],
+
+  "stats": [
+    {"t": "Since 2009", "s": "17+ Years of Trust"},
+    {"t": "Large Display Showroom", "s": "Wide Range, Real Experience"},
+    {"t": "Complete Range", "s": "Tiles, Adhesives, CP Fittings & Sanitaryware"},
+    {"t": "For Homes, Builders", "s": "& Contractors"}
+  ],
+
+  "range": [
+    {"t": "Wall Tiles", "s": "Stylish walls for modern homes", "image": "/images/wall.jpg"},
+    {"t": "Floor Tiles", "s": "Durable, elegant & long lasting floors", "image": "/images/floor.jpg"},
+    {"t": "Tile Adhesives & Accessories", "s": "High performance adhesives & installation solutions", "image": "/images/adhesive.jpg"},
+    {"t": "CP Fittings", "s": "Premium taps, showers & bathroom fittings", "image": "/images/cp.jpg"},
+    {"t": "Sanitaryware", "s": "Contemporary, hygienic & stylish solutions", "image": "/images/sanitary.jpg"}
+  ],
+
+  "moroccan": {
+    "title": "Moroccan & Mosaic Designs",
+    "text": "Vibrant Patterns, Rich Textures And Artistic Motifs Inspired By Moroccan Culture, Perfect For Creating Unique And Warm Interiors.",
+    "button": "Explore Moroccan Collection",
+    "swatches": [
+      "/images/moroccan-tile-1.png",
+      "/images/moroccan-tile-2.png",
+      "/images/moroccan-tile-3.png",
+      "/images/moroccan-tile-4.png",
+      "/images/moroccan-tile-5.png",
+      "/images/moroccan-tile-6.png"
+    ],
+    "slides": [
+      "/images/Layer7.png",
+      "/images/Layer8.png",
+      "/images/Layer3.png",
+      "/images/layer10.png"
+    ]
+  },
+
+  "stone": {
+    "title": "Natural Stone Design Tiles",
+    "text": "The Timeless Beauty Of Natural Stone, Recreated With The Strength And Easy Maintenance Of Modern Tiles.",
+    "button": "Explore Stone Collection",
+    "swatches": [
+      "/images/Rectangle-1.png",
+      "/images/Rectangle-2.png",
+      "/images/Rectangle-3.png",
+      "/images/Rectangle-4.png"
+    ],
+    "slides": [
+      "/images/Rectangle9.png",
+      "/images/Rectangle8.png",
+      "/images/Rectangle16.png"
+    ]
+  },
+
+  "trust": [
+    {"t": "Premium Designs", "s": "Curated & Modern Collections"},
+    {"t": "Superior Quality", "s": "Durable & Long Lasting"},
+    {"t": "Wide Selection", "s": "Styles, Sizes & Finishes"},
+    {"t": "Trade & Bulk Support", "s": "Dedicated support for builders and contractors"}
+  ],
+
+  "about": {
+    "image": "/images/Quality3.png",
+    "text": "Started in 2009, Unity Tiles has grown into a leading destination for tiles and complete bathroom solutions in Kodakara, Thrissur, with a branch at Erimayur, Alathur (Palakkad). We bring together top brands, a wide range and expert support to help you create spaces you’ll love."
+  },
+
+  "brands": [
+    {"name": "Kajaria", "logo": "/images/rak_ceramics.png"},
+    {"name": "RAK Ceramics", "logo": "/images/weber.png"},
+    {"name": "Simpolo", "logo": "/images/somany.png"},
+    {"name": "Somany", "logo": "/images/varmora.png"},
+    {"name": "Nitco", "logo": "/images/simpolo.png"}
+    
+  ],
+
+  "why": [
+    {"t": "Wide Brand Selection", "s": "Top national & international brands"},
+    {"t": "Experience the Range", "s": "Large, well-designed display showroom"},
+    {"t": "Expert Guidance", "s": "Right products for your budget and style"},
+    {"t": "Trade & Bulk Support", "s": "Special terms for builders and contractors"}
+  ],
+
+  "showrooms": [
+    {"name": "Kodakara, Thrissur", "note": "Main Showroom", "map": "https://maps.google.com"},
+    {"name": "Erimayur, Palakkad", "note": "Alathur", "map": "https://maps.google.com"}
+  ],
+
+  "testimonials": [
+    {"q": "Great collection and very helpful staff. We found everything we needed for our new home in one place.", "by": "Homeowner, Thrissur"},
+    {"q": "Wide range of tiles, quality brands and professional guidance. Highly recommended for home and project requirements.", "by": "Contractor, Palakkad"},
+    {"q": "Add your own customer review here.", "by": "Customer, Location"}
+  ],
+
+  "projects": {
+    "bg": "/images/bath.jpg",
+    "images": [
+      "/images/p1.jpg",
+      "/images/p2.jpg",
+      "/images/p3.jpg"
+    ]
+  },
+
+  "faqs": [
+    {"q": "Do you have a showroom in Thrissur and Palakkad?", "a": "Yes. Our main showroom is in Kodakara, Thrissur, with a branch at Erimayur, Alathur (Palakkad)."},
+    {"q": "Do you supply to builders and contractors?", "a": "Yes. We offer special terms and bulk support for builders and contractors."},
+    {"q": "Do you offer tiles, fittings and sanitaryware together?", "a": "Yes. Tiles, adhesives, CP fittings and sanitaryware are all available under one roof."}
+  ]
+}
