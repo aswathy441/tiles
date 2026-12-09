@@ -724,52 +724,37 @@ export default function Home({ d }) {
           ))}
         </div>
 
-        <div className="hcopy">
-          <p className="tiny">
-            TILES | ADHESIVES | CP FITTINGS | SANITARYWARE
-          </p>
+              <div className="hcopy">
+  <p className="tiny">
+    TILES | ADHESIVES | CP FITTINGS | SANITARYWARE
+  </p>
 
-          <h1 className="serif">
-            Complete
-            <br />
-            Tile & Bathroom
-            <br />
-            Solutions
-          </h1>
+  <h1 className="serif">
+    <span>Complete Tile &</span>
+    <span className="heading-second">Bathroom Solutions</span>
+  </h1>
 
-          <p className="sub">
-            From one of Kodakara’s largest
-            <br />
-            display showrooms.
-          </p>
+  <p className="sub">
+    From one of Kodakara’s largest
+    <br />
+    display showrooms.
+  </p>
 
-          <div className="btns">
-            <a className="btn maroon" href="#contact">
-              Visit Our Showroom
-            </a>
+  <div className="btns">
+    <a className="btn maroon" href="#contact">
+      Visit Our Showroom
+    </a>
 
-            <a
-              className="btn ghost"
-              href={'https://wa.me/' + d.whatsapp}
-            >
-              Enquire on WhatsApp
-            </a>
-          </div>
+    <a className="btn ghost" href={'https://wa.me/' + d.whatsapp}>
+      Enquire on WhatsApp
+    </a>
+  </div>
 
-          <div className="locs">
-            <span>
-              <Pin /> Kodakara, Thrissur
-              <br />
-              <small>(Main Showroom)</small>
-            </span>
-
-            <span>
-              <Pin /> Erimayur, Palakkad
-              <br />
-              <small>(Alathur)</small>
-            </span>
-          </div>
-        </div>
+  <div className="locs">
+    <span><Pin /> Kodakara, Thrissur</span>
+    <span><Pin /> Erimayur, Palakkad</span>
+  </div>
+</div>
 
         <Dots n={d.hero.length} i={hi} set={setHi} />
       </section>
