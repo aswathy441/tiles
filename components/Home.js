@@ -811,7 +811,7 @@ export default function Home({ d }) {
                 {RI[k % RI.length]}
               </span>
 
-              <h4>{c.t}</h4>
+              <h5>{c.t}</h5>
             </div>
 
             <span>{c.s}</span>
