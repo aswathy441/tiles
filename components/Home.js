@@ -6,7 +6,11 @@ import { useEffect, useRef, useState, useCallback } from 'react';
 /* =========================
    IMAGE COMPONENT
 ========================= */
-
+const TI=[
+<svg key="t0" viewBox="0 0 24 24"><path d="M3 7l4.5 4.5L12 4l4.5 7.5L21 7l-2 12H5z"/><path d="M5 21h14"/></svg>,
+<svg key="t1" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M9.5 9l2 2 3-3.5M8.5 14.5L7 22l5-3 5 3-1.5-7.5"/></svg>,
+<svg key="t2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 12l3 3 5-6"/></svg>,
+<svg key="t3" viewBox="0 0 24 24"><path d="M2 6h11v10H2zM13 9h4l3.5 3.5V16H13"/><circle cx="6.5" cy="17.5" r="2"/><circle cx="16.5" cy="17.5" r="2"/></svg>];
 const Img = ({
   src,
   alt = '',
@@ -846,22 +850,17 @@ export default function Home({ d }) {
 
       {/* TRUST */}
 
-      <div className="trust">
-        {d.trust.map((t, k) => (
-          <Reveal
-            key={k}
-            delay={k * 100}
-            className="ti"
-          >
-            <Ico n={k} />
-
-            <div>
-              <b>{t.t}</b>
-              <span>{t.s}</span>
-            </div>
-          </Reveal>
-        ))}
+   <div className="trust">
+  {d.trust.map((t, k) => (
+    <Reveal key={k} delay={k * 100} className="ti">
+      <span className="tic">{TI[k % 4]}</span>
+      <div>
+        <b>{t.t}</b>
+        <span>{t.s}</span>
       </div>
+    </Reveal>
+  ))}
+</div>
 
       {/* NATURAL STONE COLLECTION */}
 
