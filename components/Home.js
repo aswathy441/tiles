@@ -913,7 +913,7 @@ export default function Home({ d }) {
 
         <Reveal className="aimg2 from-r" delay={250}>
           <Img
-            src={d.about.image2 || '/images/Quality2.PNG'}
+            src={d.about.image2 || '/images/Quality2.png'}
             alt=""
           />
         </Reveal>
