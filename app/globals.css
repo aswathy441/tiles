@@ -18,7 +18,20 @@ body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:#fff;ove
 .wa{width:30px;height:30px;border-radius:50%;background:#22c55e;color:#fff;display:grid;place-items:center}.burger{display:none;font-size:24px}
 .hero{position:relative;min-height:540px;background:#1d1d1d;color:#fff;overflow:hidden;display:flex;align-items:center}
 .hbg{position:absolute;inset:0}.hbg .img{position:absolute;inset:0;opacity:0;transition:opacity 1s,transform 6s;transform:scale(1.06);}.hbg .img.on{opacity:1;transform:none}
-.hero:before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#222 0%,#222 38%,rgba(34,34,34,.55) 55%,transparent 80%)}
+.hero:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: rgba(0,0,0,.08);
+}
+.hero::before {
+  background: none !important;
+  opacity: 0 !important;
+}
+.hbg .img {
+  filter: brightness(0.4);
+}
 .hcopy{position:relative;z-index:2;padding:0 6%;max-width:640px;animation:up 1s both}.tiny{font-size:10px;letter-spacing:.15em;margin-bottom:18px}
 .hcopy h1{font-size:clamp(38px,5.5vw,62px);line-height:1.12;margin-bottom:18px}.sub{font-size:17px;margin-bottom:26px;opacity:.9}
 .btns{display:flex;gap:12px;flex-wrap:wrap}.locs{display:flex;gap:34px;margin-top:30px;font-size:14px}.locs span{display:flex;gap:8px}.locs small{opacity:.7}
