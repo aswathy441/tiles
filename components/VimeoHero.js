@@ -15,6 +15,7 @@ function initVimeoScroll() {
 
   let duration = 0, ready = false, ticking = false;
   let lastTarget = -1, seeking = false, pending = null;
+  const isMobile = window.matchMedia('(max-width: 760px)').matches;
 
   const player = new window.Vimeo.Player(mount, {
     url: VIMEO_URL,
@@ -35,6 +36,8 @@ function initVimeoScroll() {
     .then(() => new Promise(r => setTimeout(r, 150)))
     .then(() => player.pause())
     .then(() => {
+      // Mobile: short banner, video simply plays on loop (no scroll control)
+      if (isMobile) return player.setLoop(true).then(() => player.play());
       ready = true;
       requestUpdate();
     })
