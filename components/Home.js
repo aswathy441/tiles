@@ -637,7 +637,24 @@ export default function Home({ d }) {
 
       {/* HERO – Vimeo scroll video (your script) */}
 
-      <VimeoHero />
+      <VimeoHero>
+        {/* Banner text – edit heading, description and buttons here */}
+        <p className="vs-tiny">TILES | ADHESIVES | CP FITTINGS | SANITARYWARE</p>
+        <h1 className="serif">
+          <span>Complete Tile &amp;</span>
+          <span className="vs-gold">Bathroom Solutions</span>
+        </h1>
+        <p className="vs-desc">
+          Explore one of Kodakara’s largest display showrooms for tiles, adhesives,
+          CP fittings and sanitaryware, all from top brands under one roof.
+        </p>
+        <div className="vs-btns">
+          <a className="btn maroon" href={'https://wa.me/' + d.whatsapp + '?text=' + encodeURIComponent('Hi Unity Tiles, I would like to make an enquiry.')}>
+            Enquire Now <span aria-hidden>→</span>
+          </a>
+          <a className="btn ghost" href="/contact">Visit Our Showroom</a>
+        </div>
+      </VimeoHero>
 
       {/* STATS */}
 

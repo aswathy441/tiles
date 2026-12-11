@@ -89,7 +89,7 @@ function initVimeoScroll() {
   };
 }
 
-export default function VimeoHero() {
+export default function VimeoHero({ children }) {
   useEffect(() => {
     let cleanup = () => {};
     let stopped = false;
@@ -112,6 +112,7 @@ export default function VimeoHero() {
     <div id="vimeo-scroll-container">
       <div id="vimeo-scroll-sticky">
         <div id="vimeo-scroll-player"></div>
+        {children && <div className="vs-copy">{children}</div>}
       </div>
     </div>
   );
