@@ -337,3 +337,10 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 .trust .ti div>span{display:block;font-size:12px;opacity:.75;line-height:1.4;margin-top:2px}
 @media(max-width:960px){.trust{grid-template-columns:1fr 1fr;gap:22px 16px;padding:28px 6%}.trust .ti{justify-content:flex-start;gap:12px}}
 @media(max-width:520px){.trust{grid-template-columns:1fr;gap:20px;padding:28px 10%}.trust .ti{gap:16px}}
+.hdr nav a.act{border-color:var(--m);color:var(--m)}
+/* Vimeo scroll video (your script) */
+#vimeo-scroll-container { position: relative; width: 100%; height: 300vh; margin: 0; padding: 0; }
+#vimeo-scroll-sticky { position: sticky; top: 0; width: 100%; height: 100vh; height: 100svh; overflow: hidden; background: #000; }
+#vimeo-scroll-player { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+/* full width: video covers the whole banner (no black bars) */
+#vimeo-scroll-player iframe { position: absolute; top: 50%; left: 50%; width: 100vw; height: 56.25vw; min-width: 177.78vh; min-height: 100vh; min-height: 100svh; transform: translate(-50%, -50%); border: 0; }
