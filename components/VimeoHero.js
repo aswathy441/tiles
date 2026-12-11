@@ -45,16 +45,10 @@ function initVimeoScroll() {
     ticking = false;
     if (!ready || !duration) return;
 
-    let progress;
-    if (isMobile) {
-      // Mobile (short banner): video plays from start to end while you scroll past the banner
-      const bannerBottom = container.getBoundingClientRect().bottom + window.scrollY;
-      progress = Math.max(0, Math.min(1, window.scrollY / bannerBottom));
-    } else {
-      const maxScroll = container.offsetHeight - window.innerHeight;
-      if (maxScroll <= 0) return;
-      progress = Math.max(0, Math.min(1, -container.getBoundingClientRect().top / maxScroll));
-    }
+    const maxScroll = container.offsetHeight - window.innerHeight;
+    if (maxScroll <= 0) return;
+
+    const progress = Math.max(0, Math.min(1, -container.getBoundingClientRect().top / maxScroll));
     const target = Math.min(duration - 0.05, progress * duration);
 
     if (Math.abs(target - lastTarget) < 0.05) return;
@@ -84,12 +78,32 @@ function initVimeoScroll() {
     }
   }
 
-  window.addEventListener('scroll', requestUpdate, { passive: true });
+  // Mobile: seeking a Vimeo video while paused does not update the picture on phones,
+  // so here the video plays while you scroll and pauses when you stop scrolling.
+  let playing = false, stopTimer = null;
+  function mobileScroll() {
+    if (!ready) return;
+    if (container.getBoundingClientRect().bottom < 0) return; // banner off screen
+    if (!playing) {
+      playing = true;
+      player.play().catch(() => { playing = false; });
+    }
+    clearTimeout(stopTimer);
+    stopTimer = setTimeout(() => {
+      player.pause().catch(() => {});
+      playing = false;
+    }, 180);
+  }
+  if (isMobile) player.setLoop(true).catch(() => {});
+
+  const onScroll = isMobile ? mobileScroll : requestUpdate;
+  window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', requestUpdate);
 
   // cleanup when leaving the page
   return () => {
-    window.removeEventListener('scroll', requestUpdate);
+    clearTimeout(stopTimer);
+    window.removeEventListener('scroll', onScroll);
     window.removeEventListener('resize', requestUpdate);
     player.destroy().catch(() => {});
     delete container.dataset.init;
