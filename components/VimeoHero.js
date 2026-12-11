@@ -36,8 +36,6 @@ function initVimeoScroll() {
     .then(() => new Promise(r => setTimeout(r, 150)))
     .then(() => player.pause())
     .then(() => {
-      // Mobile: short banner, video simply plays on loop (no scroll control)
-      if (isMobile) return player.setLoop(true).then(() => player.play());
       ready = true;
       requestUpdate();
     })
@@ -47,10 +45,16 @@ function initVimeoScroll() {
     ticking = false;
     if (!ready || !duration) return;
 
-    const maxScroll = container.offsetHeight - window.innerHeight;
-    if (maxScroll <= 0) return;
-
-    const progress = Math.max(0, Math.min(1, -container.getBoundingClientRect().top / maxScroll));
+    let progress;
+    if (isMobile) {
+      // Mobile (short banner): video plays from start to end while you scroll past the banner
+      const bannerBottom = container.getBoundingClientRect().bottom + window.scrollY;
+      progress = Math.max(0, Math.min(1, window.scrollY / bannerBottom));
+    } else {
+      const maxScroll = container.offsetHeight - window.innerHeight;
+      if (maxScroll <= 0) return;
+      progress = Math.max(0, Math.min(1, -container.getBoundingClientRect().top / maxScroll));
+    }
     const target = Math.min(duration - 0.05, progress * duration);
 
     if (Math.abs(target - lastTarget) < 0.05) return;
