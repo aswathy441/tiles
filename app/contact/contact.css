@@ -1,0 +1,51 @@
+.ct-hero{position:relative;min-height:56vh;display:flex;align-items:center;overflow:hidden;color:#fff;background:var(--g);padding-bottom:70px}
+.ct-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:ctKb 18s ease-in-out infinite alternate}
+.ct-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(15,61,56,.94) 35%,rgba(15,61,56,.4))}
+.ct-hcopy{position:relative;z-index:2;padding:60px 6%;max-width:720px}
+.ct-crumb{font-size:12px;letter-spacing:.12em;opacity:0;animation:ctFade .8s .1s forwards}.ct-crumb span{margin:0 6px;opacity:.6}
+.ct-hero h1{font-size:clamp(36px,6vw,64px);line-height:1.1;margin:14px 0}
+.ct-w{display:inline-block;overflow:hidden;vertical-align:bottom}.ct-w.gold{color:#e8c9a0;font-style:italic}
+.ct-w>span{display:inline-block;transform:translateY(110%);animation:ctUp .9s cubic-bezier(.2,.8,.2,1) forwards}
+.ct-sub{max-width:480px;font-size:15px;opacity:0;animation:ctFade 1s .7s forwards}
+/* Quick cards */
+.ct-quick{position:relative;z-index:3;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:-80px;padding-top:0;padding-bottom:0}
+.ct-qc.rv{transform:translateY(50px)}.ct-qc.rv.in{transform:none}
+.ct-qc a{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;background:#fff;border-radius:22px;padding:30px 20px;box-shadow:0 18px 44px rgba(15,61,56,.14);transition:transform .4s,box-shadow .4s;position:relative;overflow:hidden}
+.ct-qc a::before{content:"";position:absolute;inset:auto 0 0;height:4px;background:linear-gradient(90deg,var(--m),var(--g));transform:scaleX(0);transition:transform .5s}
+.ct-qc a:hover{transform:translateY(-10px);box-shadow:0 28px 60px rgba(15,61,56,.22)}.ct-qc a:hover::before{transform:scaleX(1)}
+.ct-qi{position:relative;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:var(--m);margin-bottom:8px;transition:.4s}
+.ct-qi::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--m);animation:ctRing 2.4s ease-out infinite;opacity:0}
+.ct-qi svg{width:28px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ct-qc a:hover .ct-qi{background:var(--m);color:#fff;transform:rotate(-10deg) scale(1.08)}
+.ct-qc b{font-size:18px;color:var(--g)}.ct-qc small{font-size:13px;color:var(--mut)}
+/* Main */
+.ct-main{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;padding-top:70px;padding-bottom:90px;align-items:start}
+.ct-form{background:var(--c);border-radius:26px;padding:40px 36px}
+.ct-form h2{font-size:clamp(26px,3vw,34px);color:var(--g);margin-bottom:26px}
+.ct-row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.ct-f{position:relative;display:block;margin-bottom:20px}
+.ct-f input,.ct-f select,.ct-f textarea{width:100%;padding:22px 16px 8px;border:1.5px solid var(--line);border-radius:14px;background:#fff;font:inherit;font-size:15px;color:var(--ink);outline:none;transition:border-color .3s,box-shadow .3s;resize:vertical;appearance:none}
+.ct-f select{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%230f3d38' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 16px center}
+.ct-f span{position:absolute;left:17px;top:16px;font-size:15px;color:var(--mut);pointer-events:none;transition:.25s cubic-bezier(.2,.8,.2,1)}
+.ct-f input:focus,.ct-f select:focus,.ct-f textarea:focus{border-color:var(--g);box-shadow:0 0 0 4px rgba(15,61,56,.08)}
+.ct-f input:focus+span,.ct-f input:not(:placeholder-shown)+span,.ct-f textarea:focus+span,.ct-f textarea:not(:placeholder-shown)+span,.ct-f select:focus+span,.ct-f select.has+span{top:7px;font-size:11px;letter-spacing:.06em;color:var(--m)}
+.ct-f.bad input{border-color:#c0262d;animation:ctShake .4s}.ct-f small{color:#c0262d;font-size:12px;display:block;margin-top:4px}
+.ct-send{padding:14px 30px;font-size:15px}.ct-send:disabled{opacity:.6}
+.ct-done{text-align:center;padding:20px 0}
+.ct-done svg{width:84px;margin-bottom:18px;fill:none;stroke:var(--g);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.ct-done circle{stroke-dasharray:152;stroke-dashoffset:152;animation:ctDraw .8s forwards}.ct-done path{stroke:var(--m);stroke-dasharray:40;stroke-dashoffset:40;animation:ctDraw .5s .7s forwards}
+.ct-done>*:not(svg){opacity:0;animation:ctFade .6s 1s forwards}
+.ct-done h2{margin-bottom:10px}.ct-done p{color:var(--mut);margin-bottom:22px;line-height:1.7}
+.ct-tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:16px;scroll-margin-top:90px}
+.ct-tabs button{display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:center;text-align:left;padding:14px 16px;border-radius:16px;border:1.5px solid var(--line);font-weight:600;color:var(--g);transition:.35s}
+.ct-tabs button svg{grid-row:span 2;width:22px;fill:none;stroke:currentColor;stroke-width:2}.ct-tabs small{font-weight:400;font-size:12px;opacity:.7}
+.ct-tabs button:hover{border-color:var(--m)}.ct-tabs button.on{background:var(--g);border-color:var(--g);color:#fff;box-shadow:0 12px 26px rgba(15,61,56,.25)}
+.ct-frame{border-radius:22px;overflow:hidden;height:380px;margin-bottom:18px;box-shadow:0 14px 36px rgba(15,61,56,.12)}
+.ct-frame iframe{width:100%;height:100%;border:0;animation:ctMap .7s cubic-bezier(.2,.8,.2,1)}
+@keyframes ctUp{to{transform:none}}@keyframes ctFade{to{opacity:1}}@keyframes ctKb{to{transform:scale(1.12) translate(-2%,-1%)}}
+@keyframes ctRing{0%{transform:scale(1);opacity:.6}100%{transform:scale(1.6);opacity:0}}
+@keyframes ctShake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}@keyframes ctDraw{to{stroke-dashoffset:0}}
+@keyframes ctMap{from{opacity:0;transform:scale(1.05)}}
+@media(max-width:960px){.ct-quick{grid-template-columns:1fr;margin-top:-60px}.ct-main{grid-template-columns:1fr}.ct-form{padding:30px 22px}}
+@media(max-width:560px){.ct-row{grid-template-columns:1fr;gap:0}.ct-frame{height:300px}}
+@media(prefers-reduced-motion:reduce){.ct-w>span,.ct-crumb,.ct-sub,.ct-done>*{opacity:1;transform:none}.ct-qi::after{display:none}}

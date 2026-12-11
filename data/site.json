@@ -1,0 +1,472 @@
+
+{
+  "phone": "+91 7907808864",
+  "tel": "+91 7907808864",
+  "whatsapp": "+91 7907808864",
+
+  "hero": [
+    {"image": "/images/hero1.png"},
+    {"image": "/images/her2.png"},
+    {"image": "/images/her3.png"}
+  ],
+
+  "stats": [
+    {"t": "Since 2009", "s": "17+ Years of Trust"},
+    {"t": "Large Display Showroom", "s": "Wide Range, Real Experience"},
+    {"t": "Complete Range", "s": "Tiles, Adhesives, CP Fittings & Sanitaryware"},
+    {"t": "For Homes, Builders", "s": "& Contractors"}
+  ],
+
+ "range": [
+  {
+    "t": "Wall Tiles",
+    "s": "Stylish walls for modern homes",
+    "image": "/images/wall.jpg",
+    "items": [
+      {
+        "name": "Bathroom Tiles",
+        "image": "/images/bath.jpg",
+        "text": "Water-resistant, easy-clean wall tiles for stylish bathrooms."
+      },
+      {
+        "name": "Kitchen Tiles",
+        "image": "/images/wall.jpg",
+        "text": "Stain-resistant tiles for backsplashes and kitchen walls."
+      },
+      {
+        "name": "Outdoor Tiles",
+        "image": "/images/wall.jpg",
+        "text": "Weather-tough tiles for elevations and exterior walls."
+      }
+    ]
+  },
+  {
+    "t": "Floor Tiles",
+    "s": "Durable, elegant & long lasting floors",
+    "image": "/images/floor.jpg",
+    "items": [
+      {
+        "name": "GVT",
+        "image": "/images/floor.jpg",
+        "text": "Glazed vitrified tiles with rich printed designs."
+      },
+      {
+        "name": "PGVT",
+        "image": "/images/floor.jpg",
+        "text": "Polished glazed vitrified tiles with a high-gloss finish."
+      },
+      {
+        "name": "Double Charged",
+        "image": "/images/floor.jpg",
+        "text": "Thick double-layer tiles built for heavy footfall."
+      },
+      {
+        "name": "Full Body",
+        "image": "/images/floor.jpg",
+        "text": "Colour runs through the tile, so wear never shows."
+      },
+      {
+        "name": "Ceramic",
+        "image": "/images/floor.jpg",
+        "text": "Affordable, versatile tiles for everyday spaces."
+      },
+      {
+        "name": "Wooden",
+        "image": "/images/floor.jpg",
+        "text": "The warm look of wood with the strength of tile."
+      },
+      {
+        "name": "Exterior",
+        "image": "/images/floor.jpg",
+        "text": "Anti-skid tiles for parking, sit-outs and pathways."
+      },
+      {
+        "name": "Soluble Salt",
+        "image": "/images/floor.jpg",
+        "text": "Classic, budget-friendly vitrified tiles."
+      },
+      {
+        "name": "Granite",
+        "image": "/images/floor.jpg",
+        "text": "Natural granite for floors, steps and counters."
+      },
+      {
+        "name": "Rustic",
+        "image": "/images/floor.jpg",
+        "text": "Matt, textured tiles with a natural, earthy feel."
+      },
+      {
+        "name": "Quartz",
+        "image": "/images/floor.jpg",
+        "text": "Durable, elegant quartz surfaces."
+      }
+    ]
+  },
+  {
+    "t": "Tile Adhesives & Accessories",
+    "s": "High performance adhesives & installation solutions",
+    "image": "/images/adhesive.jpg",
+    "items": [
+      {
+        "name": "Wall Construction Solutions",
+        "image": "/images/adhesive.jpg",
+        "text": "Block-jointing and plastering products for strong walls."
+      },
+      {
+        "name": "Waterproofing",
+        "image": "/images/adhesive.jpg",
+        "text": "Protection for bathrooms, terraces and wet areas."
+      },
+      {
+        "name": "Flooring Solutions",
+        "image": "/images/adhesive.jpg",
+        "text": "Levelling and preparation products for perfect floors."
+      },
+      {
+        "name": "Tile Adhesives",
+        "image": "/images/adhesive.jpg",
+        "text": "Strong bonding for every tile type and surface."
+      },
+      {
+        "name": "Epoxy",
+        "image": "/images/adhesive.jpg",
+        "text": "Stain-proof epoxy grouts in many colours."
+      },
+      {
+        "name": "Spacers",
+        "image": "/images/adhesive.jpg",
+        "text": "Spacers and levelling systems for neat, even joints."
+      }
+    ]
+  },
+  {
+    "t": "CP Fittings",
+    "s": "Premium taps, showers & bathroom fittings",
+    "image": "/images/cp.jpg",
+    "items": [
+      {
+        "name": "Pillar Taps",
+        "image": "/images/cp.jpg",
+        "text": "Stylish, durable taps for basins and sinks."
+      },
+      {
+        "name": "Faucets",
+        "image": "/images/cp.jpg",
+        "text": "Mixers and faucets for bathrooms and kitchens."
+      },
+      {
+        "name": "Overhead Showers",
+        "image": "/images/cp.jpg",
+        "text": "Rain and overhead showers for a relaxing bath."
+      }
+    ]
+  },
+  {
+    "t": "Sanitaryware",
+    "s": "Contemporary, hygienic & stylish solutions",
+    "image": "/images/sanitary.jpg",
+    "items": [
+      {
+        "name": "Bath Tubs",
+        "image": "/images/sanitary.jpg",
+        "text": "Freestanding and built-in tubs for a luxury bathroom."
+      },
+      {
+        "name": "Wash Basins",
+        "image": "/images/sanitary.jpg",
+        "text": "Counter-top, wall-hung and pedestal basins."
+      },
+      {
+        "name": "Water Closets",
+        "image": "/images/sanitary.jpg",
+        "text": "Wall-hung and floor-mounted closets."
+      }
+    ]
+  }
+],
+
+
+  "moroccan": {
+    "title": "Moroccan & Mosaic Designs",
+    "text": "Vibrant Patterns, Rich Textures And Artistic Motifs Inspired By Moroccan Culture, Perfect For Creating Unique And Warm Interiors.",
+    "button": "Explore Moroccan Collection",
+    "swatches": [
+      "/images/moroccan-tile-1.png",
+      "/images/moroccan-tile-2.png",
+      "/images/moroccan-tile-3.png",
+      "/images/moroccan-tile-4.png",
+      "/images/moroccan-tile-5.png",
+      "/images/moroccan-tile-6.png"
+    ],
+    "slides": [
+      "/images/Layer7.png",
+      "/images/Layer8.png",
+      "/images/Layer3.png",
+      "/images/Layer10.png"
+    ]
+  },
+
+  "stone": {
+    "title": "Natural Stone Design Tiles",
+    "text": "The Timeless Beauty Of Natural Stone, Recreated With The Strength And Easy Maintenance Of Modern Tiles.",
+    "button": "Explore Stone Collection",
+    "swatches": [
+      "/images/Rectangle-1.png",
+      "/images/Rectangle-2.png",
+      "/images/Rectangle-3.png",
+      "/images/Rectangle-4.png"
+    ],
+    "slides": [
+      "/images/Rectangle9.png",
+      "/images/Rectangle8.png",
+      "/images/Rectangle16.png"
+    ]
+  },
+
+  "trust": [
+    {"t": "Premium Designs", "s": "Curated & Modern Collections"},
+    {"t": "Superior Quality", "s": "Durable & Long Lasting"},
+    {"t": "Wide Selection", "s": "Styles, Sizes & Finishes"},
+    {"t": "Trade & Bulk Support", "s": "Dedicated support for builders and contractors"}
+  ],
+
+  "about": {
+    "image": "/images/Quality3.png",
+    "text": "Unity Tiles commenced operations in the district of Aloor, Trissur District, in Kerala at the year of 2009. With the help of quality products and customer support, our business grew gradually. The Showroom has steadily maintained market leadership by focusing on uncompromising service quality and by adhering to the core values and principles that defined the vision of the founders. Unity tiles now have grown big and expand our showroom much bigger to help our customers needs and their dreams around kerala."
+  },
+
+   "brands": [
+    {"name": "Kajaria", "logo": "/images/kajaria.png", "about": "Premium wall and floor tiles in a wide range of designs."},
+    {"name": "RAK Ceramics", "logo": "/images/rak_ceramics.png", "about": "International tiles and sanitaryware."},
+    {"name": "Simpolo", "logo": "/images/simpolo.png", "about": "Designer vitrified tiles and large slabs."},
+    {"name": "Somany", "logo": "/images/somany.png", "about": "Stylish tiles for every room."},
+    {"name": "Nitco", "logo": "/images/nitco.png", "about": "Tiles, marble and mosaic designs."}
+  ],
+
+  "why": [
+    {"t": "Wide Brand Selection", "s": "Top national & international brands"},
+    {"t": "Experience the Range", "s": "Large, well-designed display showroom"},
+    {"t": "Expert Guidance", "s": "Right products for your budget and style"},
+    {"t": "Trade & Bulk Support", "s": "Special terms for builders and contractors"}
+  ],
+
+  "showrooms": [
+    {"name": "Kodakara, Thrissur", "note": "Main Showroom", "map": "https://maps.google.com"},
+    {"name": "Erimayur, Palakkad", "note": "Alathur", "map": "https://maps.google.com"}
+  ],
+
+  "testimonials": [
+    {"q": "Great collection and very helpful staff. We found everything we needed for our new home in one place.", "by": "Homeowner, Thrissur"},
+    {"q": "Wide range of tiles, quality brands and professional guidance. Highly recommended for home and project requirements.", "by": "Contractor, Palakkad"},
+    {"q": "Add your own customer review here.", "by": "Customer, Location"}
+  ],
+
+  "projects": {
+    "bg": "/images/bath.jpg",
+    "images": [
+      "/images/p1.jpg",
+      "/images/p2.jpg",
+      "/images/p3.jpg"
+    ]
+  },
+
+  "faqs": [
+    {"q": "Do you have a showroom in Thrissur and Palakkad?", "a": "Yes. Our main showroom is in Kodakara, Thrissur, with a branch at Erimayur, Alathur (Palakkad)."},
+    {"q": "Do you supply to builders and contractors?", "a": "Yes. We offer special terms and bulk support for builders and contractors."},
+    {"q": "Do you offer tiles, fittings and sanitaryware together?", "a": "Yes. Tiles, adhesives, CP fittings and sanitaryware are all available under one roof."}
+  ],
+  "projectList": [
+  {
+    "title": "Contemporary Bathroom",
+    "location": "Kodakara, Thrissur",
+    "type": "Bathroom",
+    "image": "/images/bath.jpg",
+    "images": [
+      "/images/bath.jpg",
+      "/images/sanitary.jpg",
+      "/images/cp.jpg"
+    ],
+    "text": "A calm, modern bathroom with large-format wall tiles, wall-hung sanitaryware and premium CP fittings.",
+    "products": [
+      "Wall Tiles",
+      "Sanitaryware",
+      "CP Fittings"
+    ]
+  },
+  {
+    "title": "Moroccan Accent Interior",
+    "location": "Thrissur",
+    "type": "Residential",
+    "image": "/images/Layer7.png",
+    "images": [
+      "/images/Layer7.png",
+      "/images/Layer8.png",
+      "/images/Layer3.png"
+    ],
+    "text": "Vibrant Moroccan pattern tiles add warmth and character to this home.",
+    "products": [
+      "Moroccan Tiles",
+      "Floor Tiles"
+    ]
+  },
+  {
+    "title": "Natural Stone Living Room",
+    "location": "Alathur, Palakkad",
+    "type": "Residential",
+    "image": "/images/Rectangle9.png",
+    "images": [
+      "/images/Rectangle9.png",
+      "/images/Rectangle8.png",
+      "/images/Rectangle16.png"
+    ],
+    "text": "Stone-finish tiles bring a timeless, natural look with easy maintenance.",
+    "products": [
+      "Stone Finish Tiles",
+      "Tile Adhesives"
+    ]
+  },
+  {
+    "title": "Modern Floor Finish",
+    "location": "Thrissur",
+    "type": "Commercial",
+    "image": "/images/floor.jpg",
+    "images": [
+      "/images/floor.jpg",
+      "/images/Rectangle17.png"
+    ],
+    "text": "Durable vitrified flooring built for daily footfall.",
+    "products": [
+      "Floor Tiles",
+      "Epoxy"
+    ]
+  },
+  {
+    "title": "Feature Wall Design",
+    "location": "Kodakara, Thrissur",
+    "type": "Residential",
+    "image": "/images/wall.jpg",
+    "images": [
+      "/images/wall.jpg"
+    ],
+    "text": "A statement wall with designer tiles.",
+    "products": [
+      "Wall Tiles"
+    ]
+  },
+  {
+    "title": "Project Highlight",
+    "location": "Palakkad",
+    "type": "Commercial",
+    "image": "/images/p1.jpg",
+    "images": [
+      "/images/p1.jpg",
+      "/images/p2.jpg",
+      "/images/p3.jpg"
+    ],
+    "text": "Add your project description here.",
+    "products": [
+      "Floor Tiles",
+      "Wall Tiles"
+    ]
+  }
+],
+
+"gallery": [
+  {
+    "src": "/images/tiles-showroom.mp4",
+    "cat": "Showroom",
+    "caption": "Showroom walkthrough"
+  },
+  {
+    "src": "/images/bath.jpg",
+    "cat": "Bathroom",
+    "caption": "Modern bathroom"
+  },
+  {
+    "src": "/images/Layer7.png",
+    "cat": "Moroccan",
+    "caption": ""
+  },
+  {
+    "src": "/images/Rectangle9.png",
+    "cat": "Stone",
+    "caption": ""
+  },
+  {
+    "src": "/images/wall.jpg",
+    "cat": "Wall Tiles",
+    "caption": ""
+  },
+  {
+    "src": "/images/sanitary.jpg",
+    "cat": "Bathroom",
+    "caption": ""
+  },
+  {
+    "src": "/images/Layer8.png",
+    "cat": "Moroccan",
+    "caption": ""
+  },
+  {
+    "src": "/images/floor.jpg",
+    "cat": "Floor Tiles",
+    "caption": ""
+  },
+  {
+    "src": "/images/kitchen.mp4",
+    "cat": "Kitchen",
+    "caption": "Kitchen design"
+  },
+  {
+    "src": "/images/Rectangle16.png",
+    "cat": "Stone",
+    "caption": ""
+  },
+  {
+    "src": "/images/cp.jpg",
+    "cat": "Bathroom",
+    "caption": "CP fittings"
+  },
+  {
+    "src": "/images/Layer3.png",
+    "cat": "Moroccan",
+    "caption": ""
+  },
+  {
+    "src": "/images/Rectangle8.png",
+    "cat": "Stone",
+    "caption": ""
+  },
+  {
+    "src": "/images/p1.jpg",
+    "cat": "Projects",
+    "caption": ""
+  },
+  {
+    "src": "/images/p2.jpg",
+    "cat": "Projects",
+    "caption": ""
+  },
+  {
+    "src": "/images/Layer10.png",
+    "cat": "Moroccan",
+    "caption": ""
+  },
+  {
+    "src": "/images/p3.jpg",
+    "cat": "Projects",
+    "caption": ""
+  },
+  {
+    "src": "/images/Rectangle17.png",
+    "cat": "Stone",
+    "caption": ""
+  },
+  {
+    "src": "/images/bathroom-design.mp4",
+    "cat": "Bathroom",
+    "caption": "Bathroom design"
+  }
+]
+
+}
