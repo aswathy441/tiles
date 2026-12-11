@@ -4,6 +4,7 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
 import Header from './Header';
 import Footer from './Footer';
+import VimeoHero from './VimeoHero';
 
 /* =========================
    IMAGE COMPONENT
@@ -597,7 +598,6 @@ function Collection({ c, flip }) {
 ========================= */
 
 export default function Home({ d }) {
-  const [hi, setHi] = useSlider(d.hero.length, 5500);
   const [bi, setBi, bgo] = useSlider(d.brands.length, 2500);
 
   const tn = d.testimonials.length;
@@ -635,55 +635,9 @@ export default function Home({ d }) {
     <>
       <Header d={d} active="Home" />
 
-      {/* HERO SLIDER */}
+      {/* HERO – Vimeo scroll video (your script) */}
 
-      <section id="home" className="hero">
-        <div className="hbg">
-          {d.hero.map((s, k) => (
-            <Img
-              key={k}
-              src={s.image}
-              alt={k === 0 ? 'Unity Tiles showroom' : ''}
-              eager={k === 0}
-              className={k === hi ? 'on' : ''}
-            />
-          ))}
-        </div>
-
-              <div className="hcopy">
-  <p className="tiny">
-    TILES | ADHESIVES | CP FITTINGS | SANITARYWARE
-  </p>
-
-  <h1 className="serif">
-    <span>Complete Tile &</span>
-    <span className="heading-second">Bathroom Solutions</span>
-  </h1>
-
-  <p className="sub">
-    From one of Kodakara’s largest
-    <br />
-    display showrooms.
-  </p>
-
-  <div className="btns">
-    <a className="btn maroon" href="#contact">
-      Visit Our Showroom
-    </a>
-
-    <a className="btn ghost" href={'https://wa.me/' + d.whatsapp}>
-      Enquire on WhatsApp
-    </a>
-  </div>
-
-  <div className="locs">
-    <span><Pin /> Kodakara, Thrissur</span>
-    <span><Pin /> Erimayur, Palakkad</span>
-  </div>
-</div>
-
-        <Dots n={d.hero.length} i={hi} set={setHi} />
-      </section>
+      <VimeoHero />
 
       {/* STATS */}
 
