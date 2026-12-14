@@ -5,7 +5,7 @@ import { useEffect } from 'react';
    (A <script> tag pasted into a React page does not run, so the same code runs here instead.) */
 
 // Use the full URL (include ?h=xxxx for unlisted videos)
-const VIMEO_URL = 'https://vimeo.com/149872273';
+const VIMEO_URL = 'https://vimeo.com/1255122295';
 
 function initVimeoScroll() {
   const container = document.getElementById('vimeo-scroll-container');
