@@ -36,7 +36,8 @@ function initVimeoScroll() {
 
   // scroll progress 0..1 through the tall container
   function getProgress() {
-    const maxScroll = container.offsetHeight - window.innerHeight;
+    const sticky = document.getElementById('vimeo-scroll-sticky');
+    const maxScroll = container.offsetHeight - (sticky ? sticky.offsetHeight : window.innerHeight);
     if (maxScroll <= 0) return 0;
     return Math.max(0, Math.min(1, -container.getBoundingClientRect().top / maxScroll));
   }
