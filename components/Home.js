@@ -628,6 +628,7 @@ export default function Home({ d }) {
 
   const [faq, setFaq] = useState(0);
   const [enq, setEnq] = useState(false);
+  const [mapOpen, setMapOpen] = useState(false);
 
 
 
@@ -649,9 +650,16 @@ export default function Home({ d }) {
           CP fittings and sanitaryware, all from top brands under one roof.
         </p>
         <div className="vs-btns">
-          <a className="btn maroon" href={'https://wa.me/' + d.whatsapp + '?text=' + encodeURIComponent('Hi Unity Tiles, I would like to make an enquiry.')}>
-            Enquire Now <span aria-hidden>→</span>
-          </a>
+          <a
+  className="btn maroon"
+  href={`https://wa.me/${String(d.whatsapp).replace(/\D/g, '')}?text=${encodeURIComponent(
+    'Hi Unity Tiles, I would like to make an enquiry.'
+  )}`}
+  target="_blank"
+  rel="noopener noreferrer"
+>
+  Enquire Now <span aria-hidden>→</span>
+</a>
           <a className="btn ghost" href="/contact">Visit Our Showroom</a>
         </div>
       </VimeoHero>
@@ -871,87 +879,95 @@ export default function Home({ d }) {
 
       {/* SHOWROOMS AND CUSTOMER VOICES */}
 
-      <section id="contact" className="voices">
-        <Reveal className="rooms from-l">
-          <h2 className="serif">Our Showrooms</h2>
+      
+<section id="contact" className="voices">
+  {/* SHOWROOMS */}
+  <Reveal className="rooms from-l">
+    <h2 className="serif">Our Showrooms</h2>
 
-          <div className="rr">
-            {d.showrooms.map((s, k) => (
-              <div key={k}>
-                <b>
-                  <Pin /> {s.name}
-                </b>
+   
+<div className="rr">
+  {d.showrooms.map((s, k) => (
+    <div key={k} className="showroom-item">
+      <b>
+        <Pin /> {s.name}
+      </b>
 
-                <span>{s.note}</span>
+      <span>{s.note}</span>
 
-                <a
-                  href={s.map}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  [Show on Map]
-                  <i aria-hidden>→</i>
-                </a>
+      <a
+        href={s.map}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="floating-view-map"
+        aria-label={`View ${s.name} on Google Maps`}
+        title="View on Google Maps"
+      >
+        <Pin />
+      </a>
+    </div>
+  ))}
+</div>
+
+  </Reveal>
+
+  {/* CUSTOMER VOICES */}
+  <Reveal className="tv from-r" delay={150}>
+    <h3 className="serif">Customer Voices</h3>
+
+    <div className="tview">
+      <div
+        className={'ttrack' + (tna ? ' noanim' : '')}
+        style={{ '--i': tp }}
+      >
+        {[...d.testimonials, ...d.testimonials].map(
+          (t, k) => (
+            <figure key={k}>
+              <div className="tcard">
+                <blockquote>
+                  “{t.q}”
+                </blockquote>
+
+                <div className="stars">
+                  ★★★★★
+                </div>
+
+                <figcaption>{t.by}</figcaption>
               </div>
-            ))}
-          </div>
-        </Reveal>
+            </figure>
+          )
+        )}
+      </div>
+    </div>
+    
+    {tn > 1 && (
+      <>
+        <button
+          className="tarr tl"
+          aria-label="Previous review"
+          style={{
+            opacity: tp > 0 ? 1 : 0,
+            pointerEvents: tp > 0 ? 'auto' : 'none'
+          }}
+          onClick={() =>
+            setTp((p) => Math.max(p - 1, 0))
+          }
+        >
+          ‹
+        </button>
 
-        <Reveal className="tv from-r" delay={150}>
-          <h3 className="serif">Customer Voices</h3>
+        <button
+          className="tarr tr"
+          aria-label="Next review"
+          onClick={() => setTp((p) => p + 1)}
+        >
+          ›
+        </button>
+      </>
+    )}
+  </Reveal>
+</section>
 
-          <div className="tview">
-            <div
-              className={'ttrack' + (tna ? ' noanim' : '')}
-              style={{ '--i': tp }}
-            >
-              {[...d.testimonials, ...d.testimonials].map(
-                (t, k) => (
-                  <figure key={k}>
-                    <div className="tcard">
-                      <blockquote>
-                        “{t.q}”
-                      </blockquote>
-
-                      <div className="stars">
-                        ★★★★★
-                      </div>
-
-                      <figcaption>{t.by}</figcaption>
-                    </div>
-                  </figure>
-                )
-              )}
-            </div>
-          </div>
-
-          {tn > 1 && (
-            <>
-              <button
-                className="tarr tl"
-                aria-label="Previous review"
-                style={{
-                  opacity: tp > 0 ? 1 : 0,
-                  pointerEvents: tp > 0 ? 'auto' : 'none'
-                }}
-                onClick={() =>
-                  setTp((p) => Math.max(p - 1, 0))
-                }
-              >
-                ‹
-              </button>
-
-              <button
-                className="tarr tr"
-                aria-label="Next review"
-                onClick={() => setTp((p) => p + 1)}
-              >
-                ›
-              </button>
-            </>
-          )}
-        </Reveal>
-      </section>
 
       {/* PROJECTS */}
 
@@ -1055,6 +1071,55 @@ export default function Home({ d }) {
           </div>
         </Reveal>
       </section>
+
+      {/* FLOATING SHOWROOM MAP BUTTON */}
+      <div className="floating-map-wrapper">
+        <button
+          type="button"
+          className="floating-map-btn"
+          onClick={() => setMapOpen((open) => !open)}
+          aria-label={mapOpen ? 'Close showroom locations' : 'Open showroom locations'}
+          aria-expanded={mapOpen}
+          aria-controls="floating-map-popup"
+        >
+          {mapOpen ? (
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M18 6L6 18M6 6l12 12" />
+            </svg>
+          ) : (
+            <Pin />
+          )}
+        </button>
+
+        {mapOpen && (
+          <div
+            className="floating-map-popup"
+            id="floating-map-popup"
+            role="dialog"
+            aria-label="Unity Tiles showroom locations"
+          >
+            <h3>Our Showrooms</h3>
+            <p>Choose a showroom to get directions.</p>
+
+            {d.showrooms.map((s, k) => (
+              <a
+                key={k}
+                href={s.map}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setMapOpen(false)}
+              >
+                <Pin />
+                <span>
+                  <b>{s.name}</b>
+                  <small>{s.note}</small>
+                </span>
+                <i aria-hidden="true">↗</i>
+              </a>
+            ))}
+          </div>
+        )}
+      </div>
 
       <Footer />
 
