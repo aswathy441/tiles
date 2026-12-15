@@ -1,10 +1,7 @@
-
 'use client';
-
 import { useState } from 'react';
 import FloatingContact from './FloatingContact';
-
-/* MENU LINKS */
+/* ===== MENU LINKS — edit here, used by the header and footer on every page ===== */
 export const NAV = [
   ['Home', '/'],
   ['About Us', '/about'],
@@ -17,55 +14,24 @@ export const NAV = [
 
 export default function Header({ d, active }) {
   const [menu, setMenu] = useState(false);
-
   return (
     <>
       <header className="hdr">
         <a href="/" className="logo" aria-label="Unity Tiles home">
-          <img
-            src="/images/logo.png"
-            alt="Unity Tiles"
-            className="img logoimg"
-          />
+          <img src="/images/logo.png" alt="Unity Tiles" className="img logoimg" />
         </a>
-
         <nav className={menu ? 'open' : ''}>
           {NAV.map(([n, h]) => (
-            <a
-              key={n}
-              href={h}
-              className={n === active ? 'act' : ''}
-              onClick={() => setMenu(false)}
-            >
-              {n}
-            </a>
+            <a key={n} href={h} className={n === active ? 'act' : ''} onClick={() => setMenu(false)}>{n}</a>
           ))}
         </nav>
-
         <div className="hr">
-          <a className="phone" href={'tel:' + d.tel}>
-            {d.phone}
-          </a>
-
-          <a
-            className="wa"
-            aria-label="WhatsApp"
-            href={'https://wa.me/' + d.whatsapp}
-          >
-            ✆
-          </a>
-
-          <button
-            className="burger"
-            aria-label="Menu"
-            onClick={() => setMenu(!menu)}
-          >
-            ☰
-          </button>
+          <button className="burger" aria-label="Menu" onClick={() => setMenu(!menu)}>☰</button>
         </div>
       </header>
 
-      <FloatingContact />
+      {/* floating Call + WhatsApp buttons, shown on every page */}
+      <FloatingContact d={d} />
     </>
   );
 }
