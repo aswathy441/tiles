@@ -250,10 +250,18 @@
     {"t": "Trade & Bulk Support", "s": "Special terms for builders and contractors"}
   ],
 
-  "showrooms": [
-    {"name": "Kodakara, Thrissur", "note": "Main Showroom", "map": "https://maps.google.com"},
-    {"name": "Erimayur, Palakkad", "note": "Alathur", "map": "https://maps.google.com"}
-  ],
+ "showrooms": [
+  {
+    "name": "Kodakara, Thrissur",
+    "note": "Main Showroom",
+    "map": "https://www.google.com/maps?cid=12107501938595145838&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAMYASAF"
+  },
+  {
+    "name": "Erimayur, Palakkad",
+    "note": "Alathur",
+    "map": "https://www.google.com/maps?cid=3607661685872391167&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAMYASAF"
+  }
+],
 
   "testimonials": [
     {"q": "Great collection and very helpful staff. We found everything we needed for our new home in one place.", "by": "Homeowner, Thrissur"},
