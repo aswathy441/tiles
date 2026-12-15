@@ -41,6 +41,10 @@ function initVimeoScroll() {
     if (maxScroll <= 0) return 0;
     return Math.max(0, Math.min(1, -container.getBoundingClientRect().top / maxScroll));
   }
+  function hasRunway() {
+    const sticky = document.getElementById('vimeo-scroll-sticky');
+    return !!sticky && container.offsetHeight - sticky.offsetHeight > 1;
+  }
   function getTarget() {
     return Math.min(duration - 0.05, getProgress() * duration);
   }
@@ -83,7 +87,7 @@ function initVimeoScroll() {
   function startSync() {
     if (syncTimer) return;
     syncTimer = setInterval(() => {
-      if (syncing || !playing) return;
+      if (syncing || !playing || !hasRunway()) return;
       syncing = true;
       player.getCurrentTime()
         .then(cur => {
@@ -106,7 +110,7 @@ function initVimeoScroll() {
 
     if (!playing) {
       playing = true;
-      player.setCurrentTime(getTarget())
+      Promise.resolve(hasRunway() ? player.setCurrentTime(getTarget()) : null)
         .catch(() => {})
         .then(() => player.play())
         .then(startSync)
