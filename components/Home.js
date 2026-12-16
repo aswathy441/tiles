@@ -1071,56 +1071,6 @@ export default function Home({ d }) {
           </div>
         </Reveal>
       </section>
-
-      {/* FLOATING SHOWROOM MAP BUTTON */}
-      <div className="floating-map-wrapper">
-        <button
-          type="button"
-          className="floating-map-btn"
-          onClick={() => setMapOpen((open) => !open)}
-          aria-label={mapOpen ? 'Close showroom locations' : 'Open showroom locations'}
-          aria-expanded={mapOpen}
-          aria-controls="floating-map-popup"
-        >
-          {mapOpen ? (
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M18 6L6 18M6 6l12 12" />
-            </svg>
-          ) : (
-            <Pin />
-          )}
-        </button>
-
-        {mapOpen && (
-          <div
-            className="floating-map-popup"
-            id="floating-map-popup"
-            role="dialog"
-            aria-label="Unity Tiles showroom locations"
-          >
-            <h3>Our Showrooms</h3>
-            <p>Choose a showroom to get directions.</p>
-
-            {d.showrooms.map((s, k) => (
-              <a
-                key={k}
-                href={s.map}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => setMapOpen(false)}
-              >
-                <Pin />
-                <span>
-                  <b>{s.name}</b>
-                  <small>{s.note}</small>
-                </span>
-                <i aria-hidden="true">↗</i>
-              </a>
-            ))}
-          </div>
-        )}
-      </div>
-
       <Footer />
 
       {/* ENQUIRY MODAL */}
