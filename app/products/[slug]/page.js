@@ -1,23 +1,17 @@
 
-import fs from 'fs';
-import path from 'path';
 import { notFound } from 'next/navigation';
 
 import ProductCategory from '../../../components/ProductCategory';
 import { SITE_URL } from '../../../lib/site';
+import { getSite } from '../../../lib/content';
 
 import '../products.css';
 import './category.css';
 
 export const dynamic = 'force-dynamic';
+export const revalidate = 0;
 
-const load = () => {
-  const filePath = path.join(process.cwd(), 'data/site.json');
-  return JSON.parse(fs.readFileSync(filePath, 'utf8'));
-};
-
-// Category page content
-
+// Category page SEO configuration
 const PAGES = {
   'floor-tiles': {
     source: 'Floor Tiles',
@@ -43,10 +37,7 @@ const PAGES = {
     title: 'Wall Tiles in Thrissur & Palakkad | Unity Tiles',
     description:
       'Choose wall tiles for bathrooms, kitchens and outdoor walls. See designs at our showrooms or ask on WhatsApp.',
-    keywords: [
-      'wall tiles Kerala',
-      'wall tiles near me',
-    ],
+    keywords: ['wall tiles Kerala', 'wall tiles near me'],
     h1: 'Wall Tiles',
     intro: [
       'Explore wall tile options for bathrooms, kitchens and outdoor walls at Unity Tiles.',
@@ -105,10 +96,7 @@ const PAGES = {
     title: 'Vitrified Tiles: GVT, PGVT & More | Unity Tiles',
     description:
       'Compare GVT, PGVT, double charged and full body vitrified tiles with help from our showroom team in Kerala.',
-    keywords: [
-      'vitrified tiles Kerala',
-      'vitrified tiles near me',
-    ],
+    keywords: ['vitrified tiles Kerala', 'vitrified tiles near me'],
     h1: 'Vitrified Tiles',
     intro: [
       'Explore vitrified tile categories listed in the Unity Tiles floor tile collection, including GVT, PGVT, double charged and full body options.',
@@ -138,9 +126,7 @@ const PAGES = {
     title: 'Tile Adhesive & Epoxy Grout in Thrissur | Unity Tiles',
     description:
       'Tile adhesives, epoxy grout, waterproofing and spacers in Kodakara and Alathur. Ask which suits your surface.',
-    keywords: [
-      'tile adhesive shop near me',
-    ],
+    keywords: ['tile adhesive shop near me'],
     h1: 'Tile Adhesives, Epoxy and Waterproofing',
     intro: [
       'Explore tile adhesives, epoxy, waterproofing, spacers, flooring solutions and wall construction solutions listed in our collection.',
@@ -153,9 +139,7 @@ const PAGES = {
     title: 'CP Fittings, Taps & Showers in Kodakara | Unity Tiles',
     description:
       'Faucets, pillar taps and overhead showers for bathroom and kitchen. See options at Unity Tiles or WhatsApp us.',
-    keywords: [
-      'bathroom fittings shop near me',
-    ],
+    keywords: ['bathroom fittings shop near me'],
     h1: 'CP Fittings, Taps and Showers',
     intro: [
       'Explore CP fittings listed in our collection, including pillar taps, faucets and overhead showers for bathrooms and kitchens.',
@@ -168,9 +152,7 @@ const PAGES = {
     title: 'Sanitaryware Showroom in Kodakara | Unity Tiles',
     description:
       'Wash basins, water closets and bath tubs at Unity Tiles. Visit our showroom or ask about models on WhatsApp.',
-    keywords: [
-      'sanitaryware shop near me',
-    ],
+    keywords: ['sanitaryware shop near me'],
     h1: 'Sanitaryware',
     intro: [
       'Explore sanitaryware options listed in our collection, including bath tubs, wash basins and water closets.',
@@ -179,12 +161,11 @@ const PAGES = {
   },
 };
 
-
-// Find a category in site.json
+// Find category
 const findCategory = (data, categoryName) =>
   data.range.find((category) => category.t === categoryName);
 
-// Build the product cards for each URL from the existing JSON
+// Build category data from database-loaded content
 const getCategoryForPage = (data, currentSlug) => {
   const config = PAGES[currentSlug];
 
@@ -230,7 +211,7 @@ const getCategoryForPage = (data, currentSlug) => {
 const getPageUrl = (currentSlug) =>
   `${SITE_URL}/products/${currentSlug}`;
 
-// Metadata for each product page
+// Metadata
 export function generateMetadata({ params }) {
   const config = PAGES[params.slug];
 
@@ -245,7 +226,6 @@ export function generateMetadata({ params }) {
     alternates: {
       canonical: pageUrl,
     },
-
     openGraph: {
       title: config.title,
       description: config.description,
@@ -253,7 +233,6 @@ export function generateMetadata({ params }) {
       siteName: 'Unity Tiles',
       type: 'website',
     },
-
     twitter: {
       card: 'summary_large_image',
       title: config.title,
@@ -262,13 +241,16 @@ export function generateMetadata({ params }) {
   };
 }
 
-export default function Page({ params }) {
+// Category page
+export default async function Page({ params }) {
   const currentSlug = params.slug;
   const config = PAGES[currentSlug];
 
   if (!config) notFound();
 
-  const data = load();
+  // IMPORTANT: Load content through database
+  const data = await getSite();
+
   const cat = getCategoryForPage(data, currentSlug);
 
   if (!cat || !cat.items.length) notFound();
