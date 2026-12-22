@@ -5,6 +5,8 @@ import { useEffect, useRef, useState } from 'react';
 import Header from './Header';
 import Footer from './Footer';
 
+const SLUGS = ['kodakara', 'erimayur'];
+
 function R({ className = '', delay = 0, children }) {
   const r = useRef(null);
   const [v, setV] = useState(false);
@@ -71,26 +73,25 @@ function Field({ label, err, children }) {
   );
 }
 
-const SLUGS = ['kodakara', 'erimayur'];
-
 export default function Contact({ d, branch }) {
   const single = branch !== undefined;
-  // WHATSAPP NUMBER
-  // Include country code, for example: 919876543210
+  const initialBranch = branch ?? 0;
+
+  const [map, setMap] = useState(initialBranch);
+
   const phone = String(d?.whatsapp || '').replace(/\D/g, '');
 
   const [f, setF] = useState({
     name: '',
     phone: '',
     need: '',
-    branch: d.showrooms[branch || 0]?.name || '',
+    branch: d?.showrooms?.[initialBranch]?.name || '',
     message: ''
   });
 
   const [err, setErr] = useState({});
   const [state, setState] = useState('idle');
 
-  // CUSTOMER ENQUIRY WHATSAPP MESSAGE
   const msg = `Hi Unity Tiles, I'm ${f.name} (${f.phone}). Interested in: ${f.need || 'General'}. Branch: ${f.branch}. ${f.message}`;
 
   const quickMsg =
@@ -124,7 +125,7 @@ export default function Contact({ d, branch }) {
     setState('busy');
 
     try {
-      await fetch('/api/enquiry', {
+      const response = await fetch('/api/enquiry', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
@@ -135,15 +136,21 @@ export default function Contact({ d, branch }) {
           message: `[${f.need || 'General'} | ${f.branch}] ${f.message}`
         })
       });
+
+      if (!response.ok) {
+        throw new Error('Enquiry submission failed');
+      }
+
+      setState('done');
     } catch (error) {
       console.error('Enquiry submission error:', error);
+      setState('idle');
+      alert('Unable to submit your enquiry. Please try again or contact us on WhatsApp.');
     }
-
-    setState('done');
   }
 
-  const s = d.showrooms[branch || 0];
-  const [city, district] = s.name.split(', ');
+  const s = d?.showrooms?.[single ? branch : map] || d?.showrooms?.[0];
+  const [city, district] = (s?.name || '').split(', ');
 
   const embed = s?.embed ||
     `https://www.google.com/maps?q=${encodeURIComponent(
@@ -169,32 +176,120 @@ export default function Contact({ d, branch }) {
             Contact
           </p>
 
-          <h1 className="serif">{single ? city + ' Showroom' : 'Visit Our Showrooms'}</h1>
+          <h1 className="serif">
+            {single
+              ? `${city || 'Unity Tiles'} Showroom`
+              : 'Visit Our Showrooms'}
+          </h1>
 
           <p className="ct-sub">
             {single
-              ? `Unity Tiles, ${city}, ${district}. Call, WhatsApp or drop in to see the range.`
+              ? `Unity Tiles, ${city || ''}${district ? ', ' + district : ''}. Call, WhatsApp or drop in to see the range.`
               : 'Two display showrooms, in Thrissur and Palakkad. Choose the one nearest to you.'}
           </p>
 
           {single && (
             <div className="ct-acts">
-              <a href={'tel:' + d.tel}>{Ico.call}{d.phone}</a>
-              <a href={whatsappUrl(`Hi Unity Tiles, I have an enquiry for the ${city} showroom.`) || '#'} target="_blank" rel="noopener noreferrer">{Ico.wa}WhatsApp</a>
-              <a href={s.map} target="_blank" rel="noopener noreferrer">{Ico.pin}Get Directions</a>
+              <a href={'tel:' + d.tel}>
+                {Ico.call}
+                {d.phone}
+              </a>
+
+              <a
+                href={whatsappUrl(`Hi Unity Tiles, I have an enquiry for the ${city} showroom.`) || '#'}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {Ico.wa}
+                WhatsApp
+              </a>
+
+              <a
+                href={s?.map || '#'}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {Ico.pin}
+                Get Directions
+              </a>
             </div>
           )}
         </div>
       </section>
 
+      {/* SHOWROOM CARDS - MAIN CONTACT PAGE */}
       {!single && (
         <div className="wrap ct-shops">
           {d.showrooms.slice(0, 2).map((x, k) => (
-            <a key={x.name} href={'/contact/' + SLUGS[k]} className={'ct-shop s' + k}>
-              <h2 className="serif">{x.name.split(', ')[0]}</h2>
-              <p>{x.name.split(', ')[1]}<br />{x.note}</p>
+            <a
+              key={x.name}
+              href={'/contact/' + SLUGS[k]}
+              className={'ct-shop s' + k}
+            >
+              <h2 className="serif">
+                {x.name.split(', ')[0]}
+              </h2>
+
+              <p>
+                {x.name.split(', ')[1]}
+                <br />
+                {x.note}
+              </p>
+
               <span>View showroom</span>
             </a>
+          ))}
+        </div>
+      )}
+
+      {/* QUICK CONTACT - MAIN CONTACT PAGE */}
+      {!single && (
+        <div className="ct-quick wrap">
+          {[
+            [
+              Ico.call,
+              'Call Us',
+              d.phone,
+              'tel:' + d.tel
+            ],
+            [
+              Ico.wa,
+              'WhatsApp',
+              'Chat with our team',
+              whatsappUrl(quickMsg)
+            ],
+            [
+              Ico.pin,
+              'Visit Us',
+              d.showrooms.map((x) => x.name).join(' · '),
+              '#map'
+            ]
+          ].map(([ic, t, v, h], k) => (
+            <R
+              key={t}
+              delay={k * 140}
+              className="ct-qc"
+            >
+              <a
+                href={h || '#'}
+                target={t === 'WhatsApp' ? '_blank' : undefined}
+                rel={
+                  t === 'WhatsApp'
+                    ? 'noopener noreferrer'
+                    : undefined
+                }
+                onClick={(e) => {
+                  if (t === 'WhatsApp' && !phone) {
+                    e.preventDefault();
+                    alert('Please check the WhatsApp number in your website data.');
+                  }
+                }}
+              >
+                <span className="ct-qi">{ic}</span>
+                <b>{t}</b>
+                <small>{v}</small>
+              </a>
+            </R>
           ))}
         </div>
       )}
@@ -281,9 +376,13 @@ export default function Contact({ d, branch }) {
                     className={f.need ? 'has' : ''}
                   >
                     <option value="" />
+
                     {d.range.map((r) => (
-                      <option key={r.t}>{r.t}</option>
+                      <option key={r.t}>
+                        {r.t}
+                      </option>
                     ))}
+
                     <option>Bulk / Project Requirement</option>
                     <option>Other</option>
                   </select>
@@ -326,17 +425,55 @@ export default function Contact({ d, branch }) {
           )}
         </R>
 
-        {single && (
-          <R className="ct-map from-r" delay={150}>
-            <div className="ct-frame">
-              <iframe src={embed} title={'Map: ' + s.name} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+        {/* SHOWROOM MAP */}
+        <R className="ct-map from-r" delay={150}>
+
+          {!single && (
+            <div id="map" className="ct-tabs">
+              {d.showrooms.map((x, k) => (
+                <button
+                  type="button"
+                  key={x.name}
+                  className={k === map ? 'on' : ''}
+                  onClick={() => setMap(k)}
+                >
+                  {Ico.pin}
+                  {x.name}
+                  <small>{x.note}</small>
+                </button>
+              ))}
             </div>
-            <a className="btn ghost dark" href={s.map} target="_blank" rel="noopener noreferrer">Get Directions</a>
-            <a className="ct-other" href={'/contact/' + SLUGS[1 - branch]}>
-              See our {d.showrooms[1 - branch].name} showroom
+          )}
+
+          <div className="ct-frame">
+            <iframe
+              key={single ? branch : map}
+              src={embed}
+              title={'Map: ' + (s?.name || 'Unity Tiles')}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
+          </div>
+
+          <a
+            className="btn ghost dark"
+            href={s?.map || '#map'}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Get Directions →
+          </a>
+
+          {single && (
+            <a
+              className="ct-other"
+              href={'/contact/' + SLUGS[1 - branch]}
+            >
+              See our {d.showrooms[1 - branch]?.name} showroom
             </a>
-          </R>
-        )}
+          )}
+        </R>
+
       </section>
 
       <Footer />

@@ -2,7 +2,7 @@
 "use client";
 
 export default function FloatingContact() {
-  const phoneNumber = "917907808864"; // Replace with business number
+  const phoneNumber = "917907808864";
 
   const buttonStyle = {
     width: "55px",

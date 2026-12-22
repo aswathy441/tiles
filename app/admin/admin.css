@@ -1,3 +1,4 @@
+
 .ad,.ad-login{min-height:100vh;background:#f3f5f4;color:#17211f;font:14px/1.5 system-ui,sans-serif}
 .ad{display:grid;grid-template-columns:220px 1fr}
 .ad aside,.ad-login{background-color:#0f3d38;background-image:linear-gradient(#ffffff12 2px,transparent 2px),linear-gradient(90deg,#ffffff12 2px,transparent 2px);background-size:56px 56px}

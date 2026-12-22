@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useEffect, useRef, useState, useCallback } from 'react';
@@ -9,11 +8,13 @@ import VimeoHero from './VimeoHero';
 /* =========================
    IMAGE COMPONENT
 ========================= */
-const TI=[
-<svg key="t0" viewBox="0 0 24 24"><path d="M3 7l4.5 4.5L12 4l4.5 7.5L21 7l-2 12H5z"/><path d="M5 21h14"/></svg>,
-<svg key="t1" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M9.5 9l2 2 3-3.5M8.5 14.5L7 22l5-3 5 3-1.5-7.5"/></svg>,
-<svg key="t2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 12l3 3 5-6"/></svg>,
-<svg key="t3" viewBox="0 0 24 24"><path d="M2 6h11v10H2zM13 9h4l3.5 3.5V16H13"/><circle cx="6.5" cy="17.5" r="2"/><circle cx="16.5" cy="17.5" r="2"/></svg>];
+const TI = [
+  <svg key="t0" viewBox="0 0 24 24"><path d="M3 7l4.5 4.5L12 4l4.5 7.5L21 7l-2 12H5z"/><path d="M5 21h14"/></svg>,
+  <svg key="t1" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M9.5 9l2 2 3-3.5M8.5 14.5L7 22l5-3 5 3-1.5-7.5"/></svg>,
+  <svg key="t2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 12l3 3 5-6"/></svg>,
+  <svg key="t3" viewBox="0 0 24 24"><path d="M2 6h11v10H2zM13 9h4l3.5 3.5V16H13"/><circle cx="6.5" cy="17.5" r="2"/><circle cx="16.5" cy="17.5" r="2"/></svg>
+];
+
 const Img = ({
   src,
   alt = '',
@@ -630,37 +631,42 @@ export default function Home({ d }) {
   const [enq, setEnq] = useState(false);
   const [mapOpen, setMapOpen] = useState(false);
 
-
-
   return (
     <>
       <Header d={d} active="Home" />
 
-      {/* HERO – Vimeo scroll video (your script) */}
+      {/* HERO – Vimeo scroll video */}
 
       <VimeoHero>
-        {/* Banner text – edit heading, description and buttons here */}
-        <p className="vs-tiny">TILES | ADHESIVES | CP FITTINGS | SANITARYWARE</p>
+        <p className="vs-tiny">
+          TILES | ADHESIVES | CP FITTINGS | SANITARYWARE
+        </p>
+
         <h1 className="serif">
-  <span>Tiles and Sanitaryware</span>{' '}
-  <span className="vs-gold">Showrooms in Kerala</span>
-</h1>
+          <span>Tiles and Sanitaryware</span>{' '}
+          <span className="vs-gold">Showrooms in Kerala</span>
+        </h1>
+
         <p className="vs-desc">
           Explore one of Kodakara’s largest display showrooms for tiles, adhesives,
           CP fittings and sanitaryware, all from top brands under one roof.
         </p>
+
         <div className="vs-btns">
           <a
-  className="btn maroon"
-  href={`https://wa.me/${String(d.whatsapp).replace(/\D/g, '')}?text=${encodeURIComponent(
-    'Hi Unity Tiles, I would like to make an enquiry.'
-  )}`}
-  target="_blank"
-  rel="noopener noreferrer"
->
-  Enquire Now <span aria-hidden>→</span>
-</a>
-          <a className="btn ghost" href="/contact">Visit Our Showroom</a>
+            className="btn maroon"
+            href={`https://wa.me/${String(d.whatsapp).replace(/\D/g, '')}?text=${encodeURIComponent(
+              'Hi Unity Tiles, I would like to make an enquiry.'
+            )}`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Enquire Now <span aria-hidden>→</span>
+          </a>
+
+          <a className="btn ghost" href="/contact">
+            Visit Our Showroom
+          </a>
         </div>
       </VimeoHero>
 
@@ -685,49 +691,52 @@ export default function Home({ d }) {
 
       {/* PRODUCT RANGE */}
 
-<section id="range" className="wrap">
-  <Reveal className="rhead">
-    <div>
-      <p className="eyebrow">EXPLORE OUR RANGE</p>
+      <section id="range" className="wrap">
+        <Reveal className="rhead">
+          <div>
+            <p className="eyebrow">EXPLORE OUR RANGE</p>
 
-      <h2 className="serif">
-        Everything for Your Space
-      </h2>
+            <h2 className="serif">
+              Everything for Your Space
+            </h2>
 
-      <i className="bar" />
-    </div>
-
-    <p>
-      A complete range of tiles, installation materials,
-      fittings and sanitaryware to build beautiful and
-      long lasting spaces.
-    </p>
-  </Reveal>
-
-  <div className="cards">
-    {d.range.map((c, k) => (
-      <Reveal key={k} delay={k * 90}>
-        <a href={'/products/' + c.t.toLowerCase().replace(/[^a-z]+/g, '-').replace(/^-|-$/g, '')} className="card">
-          <Img src={c.image} alt={c.t} />
-
-          <div className="cb">
-            <div className="ct">
-              <span className="range-icon">
-                {RI[k % RI.length]}
-              </span>
-
-              <h4>{c.t}</h4>
-            </div>
-
-            <span>{c.s}</span>
-
-            <em>→</em>
+            <i className="bar" />
           </div>
-        </a>
-      </Reveal>
-    ))}
-  </div>
-</section>
+
+          <p>
+            A complete range of tiles, installation materials,
+            fittings and sanitaryware to build beautiful and
+            long lasting spaces.
+          </p>
+        </Reveal>
+
+        <div className="cards">
+          {d.range.map((c, k) => (
+            <Reveal key={k} delay={k * 90}>
+              <a
+                href={'/products/' + c.t.toLowerCase().replace(/[^a-z]+/g, '-').replace(/^-|-$/g, '')}
+                className="card"
+              >
+                <Img src={c.image} alt={c.t} />
+
+                <div className="cb">
+                  <div className="ct">
+                    <span className="range-icon">
+                      {RI[k % RI.length]}
+                    </span>
+
+                    <h4>{c.t}</h4>
+                  </div>
+
+                  <span>{c.s}</span>
+
+                  <em>→</em>
+                </div>
+              </a>
+            </Reveal>
+          ))}
+        </div>
+      </section>
 
       {/* EXCLUSIVE COLLECTIONS */}
 
@@ -751,17 +760,17 @@ export default function Home({ d }) {
 
       {/* TRUST */}
 
-   <div className="trust">
-  {d.trust.map((t, k) => (
-    <Reveal key={k} delay={k * 100} className="ti">
-      <span className="tic">{TI[k % 4]}</span>
-      <div>
-        <b>{t.t}</b>
-        <span>{t.s}</span>
+      <div className="trust">
+        {d.trust.map((t, k) => (
+          <Reveal key={k} delay={k * 100} className="ti">
+            <span className="tic">{TI[k % 4]}</span>
+            <div>
+              <b>{t.t}</b>
+              <span>{t.s}</span>
+            </div>
+          </Reveal>
+        ))}
       </div>
-    </Reveal>
-  ))}
-</div>
 
       {/* NATURAL STONE COLLECTION */}
 
@@ -879,95 +888,94 @@ export default function Home({ d }) {
 
       {/* SHOWROOMS AND CUSTOMER VOICES */}
 
-      
-<section id="contact" className="voices">
-  {/* SHOWROOMS */}
-  <Reveal className="rooms from-l">
-    <h2 className="serif">Our Showrooms</h2>
+      <section id="contact" className="voices">
 
-   
-<div className="rr">
-  {d.showrooms.map((s, k) => (
-    <div key={k} className="showroom-item">
-      <b>
-        <Pin /> {s.name}
-      </b>
+        {/* SHOWROOMS */}
 
-      <span>{s.note}</span>
+        <Reveal className="rooms from-l">
+          <h2 className="serif">Our Showrooms</h2>
 
-      <a
-        href={s.map}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="floating-view-map"
-        aria-label={`View ${s.name} on Google Maps`}
-        title="View on Google Maps"
-      >
-        <Pin />
-      </a>
-    </div>
-  ))}
-</div>
+          <div className="rr">
+            {d.showrooms.map((s, k) => (
+              <div key={k} className="showroom-item">
+                <b>
+                  <Pin /> {s.name}
+                </b>
 
-  </Reveal>
+                <span>{s.note}</span>
 
-  {/* CUSTOMER VOICES */}
-  <Reveal className="tv from-r" delay={150}>
-    <h3 className="serif">Customer Voices</h3>
-
-    <div className="tview">
-      <div
-        className={'ttrack' + (tna ? ' noanim' : '')}
-        style={{ '--i': tp }}
-      >
-        {[...d.testimonials, ...d.testimonials].map(
-          (t, k) => (
-            <figure key={k}>
-              <div className="tcard">
-                <blockquote>
-                  “{t.q}”
-                </blockquote>
-
-                <div className="stars">
-                  ★★★★★
-                </div>
-
-                <figcaption>{t.by}</figcaption>
+                <a
+                  href={s.map}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="floating-view-map"
+                  aria-label={`View ${s.name} on Google Maps`}
+                  title="View on Google Maps"
+                >
+                  <Pin />
+                </a>
               </div>
-            </figure>
-          )
-        )}
-      </div>
-    </div>
-    
-    {tn > 1 && (
-      <>
-        <button
-          className="tarr tl"
-          aria-label="Previous review"
-          style={{
-            opacity: tp > 0 ? 1 : 0,
-            pointerEvents: tp > 0 ? 'auto' : 'none'
-          }}
-          onClick={() =>
-            setTp((p) => Math.max(p - 1, 0))
-          }
-        >
-          ‹
-        </button>
+            ))}
+          </div>
+        </Reveal>
 
-        <button
-          className="tarr tr"
-          aria-label="Next review"
-          onClick={() => setTp((p) => p + 1)}
-        >
-          ›
-        </button>
-      </>
-    )}
-  </Reveal>
-</section>
+        {/* CUSTOMER VOICES */}
 
+        <Reveal className="tv from-r" delay={150}>
+          <h3 className="serif">Customer Voices</h3>
+
+          <div className="tview">
+            <div
+              className={'ttrack' + (tna ? ' noanim' : '')}
+              style={{ '--i': tp }}
+            >
+              {[...d.testimonials, ...d.testimonials].map(
+                (t, k) => (
+                  <figure key={k}>
+                    <div className="tcard">
+                      <blockquote>
+                        “{t.q}”
+                      </blockquote>
+
+                      <div className="stars">
+                        ★★★★★
+                      </div>
+
+                      <figcaption>{t.by}</figcaption>
+                    </div>
+                  </figure>
+                )
+              )}
+            </div>
+          </div>
+
+          {tn > 1 && (
+            <>
+              <button
+                className="tarr tl"
+                aria-label="Previous review"
+                style={{
+                  opacity: tp > 0 ? 1 : 0,
+                  pointerEvents: tp > 0 ? 'auto' : 'none'
+                }}
+                onClick={() =>
+                  setTp((p) => Math.max(p - 1, 0))
+                }
+              >
+                ‹
+              </button>
+
+              <button
+                className="tarr tr"
+                aria-label="Next review"
+                onClick={() => setTp((p) => p + 1)}
+              >
+                ›
+              </button>
+            </>
+          )}
+        </Reveal>
+      </section>
 
       {/* PROJECTS */}
 
@@ -1072,7 +1080,7 @@ export default function Home({ d }) {
         </Reveal>
       </section>
 
-     
+      {/* FOOTER */}
 
       <Footer />
 

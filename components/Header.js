@@ -1,9 +1,10 @@
+
 'use client';
 
 import { useState } from 'react';
 import FloatingContact from './FloatingContact';
 
-/* MENU LINKS: പേര്, link, പേജുകൾ അയക്കുന്ന active പേര് */
+/* MENU LINKS */
 export const NAV = [
   ['Home', '/', 'Home'],
   ['About', '/about', 'About Us'],
@@ -21,23 +22,49 @@ export default function Header({ d, active }) {
     <>
       <header className="hdr">
         <a href="/" className="logo" aria-label="Unity Tiles home">
-          <img src="/images/logo.png" alt="Unity Tiles" className="img logoimg" />
+          <img
+            src="/images/logo.png"
+            alt="Unity Tiles"
+            className="img logoimg"
+          />
         </a>
 
         <nav className={menu ? 'open' : ''}>
           {NAV.map(([n, h, a]) =>
             h ? (
-              <a key={n} href={h} className={a === active ? 'act' : ''} onClick={() => setMenu(false)}>
+              <a
+                key={n}
+                href={h}
+                className={a === active ? 'act' : ''}
+                onClick={() => setMenu(false)}
+              >
                 {n}
               </a>
             ) : (
               <div className="dd" key={n}>
                 <span className="dd-label" tabIndex={0}>
-                  Branches<span className="caret" aria-hidden="true">▾</span>
+                  Branches
+                  <span className="caret" aria-hidden="true">
+                    ▾
+                  </span>
                 </span>
+
                 <div className="dd-menu">
-                  <a href="/locations/thrissur">Kodakara<small>Thrissur</small></a>
-                  <a href="/locations/palakkad">Erimayur<small>Palakkad</small></a>
+                  <a
+                    href="/locations/thrissur"
+                    onClick={() => setMenu(false)}
+                  >
+                    Kodakara
+                    <small>Thrissur</small>
+                  </a>
+
+                  <a
+                    href="/locations/palakkad"
+                    onClick={() => setMenu(false)}
+                  >
+                    Erimayur
+                    <small>Palakkad</small>
+                  </a>
                 </div>
               </div>
             )
@@ -45,10 +72,18 @@ export default function Header({ d, active }) {
         </nav>
 
         <div className="hr">
-          <button className="burger" aria-label="Menu" onClick={() => setMenu(!menu)}>☰</button>
+          <button
+            className="burger"
+            aria-label="Menu"
+            aria-expanded={menu}
+            onClick={() => setMenu(!menu)}
+          >
+            ☰
+          </button>
         </div>
       </header>
 
+      {/* Floating WhatsApp + Call buttons */}
       <FloatingContact />
     </>
   );
