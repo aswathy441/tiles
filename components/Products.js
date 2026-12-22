@@ -15,21 +15,21 @@ const DETAILS = [
     gallery: ['/images/kitchen.jpg', '/images/outdoor.jpg'],
   },
   {
-  text: 'See vitrified, ceramic, wooden and rustic floor tiles for every room. Visit our showrooms or ask for options on WhatsApp.',
-  gallery: ['/images/Rectangle9.png', '/images/Rectangle16.png'],
-},
- {
-  text: 'Tile adhesives, epoxy grout, waterproofing and spacers in Kodakara and Alathur. Ask which suits your surface.',
-  gallery: ['/images/Quality2.png', '/images/Quality3.png'],
-},
+    text: 'See vitrified, ceramic, wooden and rustic floor tiles for every room. Visit our showrooms or ask for options on WhatsApp.',
+    gallery: ['/images/Rectangle9.png', '/images/Rectangle16.png'],
+  },
   {
-  text: 'Faucets, pillar taps and overhead showers for bathroom and kitchen. See options at Unity Tiles or WhatsApp us.',
-  gallery: ['/images/bath.jpg'],
-},
-{
-  text: 'Wash basins, water closets and bath tubs at Unity Tiles. Visit our showroom or ask about models on WhatsApp.',
-  gallery: ['/images/bath.jpg'],
-},
+    text: 'Tile adhesives, epoxy grout, waterproofing and spacers in Kodakara and Alathur. Ask which suits your surface.',
+    gallery: ['/images/Quality2.png', '/images/Quality3.png'],
+  },
+  {
+    text: 'Faucets, pillar taps and overhead showers for bathroom and kitchen. See options at Unity Tiles or WhatsApp us.',
+    gallery: ['/images/bath.jpg'],
+  },
+  {
+    text: 'Wash basins, water closets and bath tubs at Unity Tiles. Visit our showroom or ask about models on WhatsApp.',
+    gallery: ['/images/bath.jpg'],
+  },
 ];
 
 /* Category page URLs */
@@ -428,6 +428,8 @@ export default function Products({ d }) {
             {c.t}
           </a>
         ))}
+
+        <a href="#catalogues">📄 Price Catalogues</a>
       </nav>
 
       <div className="pr-list">
@@ -441,6 +443,45 @@ export default function Products({ d }) {
           />
         ))}
       </div>
+
+      {/* PRICE CATALOGUES SECTION */}
+      <section id="catalogues" className="pr-docs">
+        <div className="wrap">
+          <p className="eyebrow">DOWNLOADS</p>
+          <h2 className="serif">Price Catalogues</h2>
+
+          <div className="pr-doclist">
+            {[
+              ['GROHE Bau', 'Pricing Catalogue 2026', 'grohe-bau-2026.pdf', '12 MB'],
+              ['American Standard', 'Pricing Guide 2026-27', 'american-standard-2026.pdf', '6 MB'],
+            ].map(([name, sub, file, size]) => (
+              <div className="pr-doc" key={file}>
+                <h3 className="serif">{name}</h3>
+                <p>{sub} · PDF, {size}</p>
+
+                <div className="btns">
+                  <a
+                    className="btn maroon"
+                    href={'/catalogues/' + file}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    View
+                  </a>
+
+                  <a
+                    className="btn ghost dark"
+                    href={'/catalogues/' + file}
+                    download
+                  >
+                    Download
+                  </a>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
       <section className="pr-cta">
         <R className="wrap">
