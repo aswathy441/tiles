@@ -68,8 +68,12 @@ export default function Projects({ d }) {
         <video className="pj-vid" src="/images/bathroom-design.mp4" poster="/images/bath.jpg" autoPlay muted loop playsInline />
         <div className="pj-hcopy">
           <p className="pj-crumb"><a href="/">Home</a> <span>/</span> Projects</p>
-          <h1 className="serif">
-            {['Spaces', 'We’ve', 'Brought', 'to', 'Life'].map((w, i) => <span className={'pj-w' + (i > 1 ? ' gold' : '')} key={w}><span style={{ animationDelay: i * 110 + 'ms' }}>{w}</span>{' '}</span>)}
+                    <h1 className="serif">
+            {['Projects', 'and', 'Tile', 'Ideas'].map((w, i) => (
+              <span className={'pj-w' + (i > 1 ? ' gold' : '')} key={w}>
+                <span style={{ animationDelay: i * 110 + 'ms' }}>{w}</span>{' '}
+              </span>
+            ))}
           </h1>
           <p className="pj-sub">Real homes and spaces finished with tiles, fittings and sanitaryware from Unity Tiles.</p>
         </div>

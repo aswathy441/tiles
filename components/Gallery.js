@@ -62,8 +62,12 @@ export default function Gallery({ d }) {
         </div>
         <div className="gl-hcopy">
           <p className="gl-crumb"><a href="/">Home</a> <span>/</span> Gallery</p>
-          <h1 className="serif">
-            {['Our', 'Gallery'].map((w, i) => <span className={'gl-w' + (i ? ' gold' : '')} key={w}><span style={{ animationDelay: i * 140 + 'ms' }}>{w}</span>{' '}</span>)}
+                    <h1 className="serif">
+            {['Tile', 'Design', 'Gallery'].map((w, i) => (
+              <span className={'gl-w' + (i === 2 ? ' gold' : '')} key={w}>
+                <span style={{ animationDelay: i * 140 + 'ms' }}>{w}</span>{' '}
+              </span>
+            ))}
           </h1>
           <p className="gl-sub">A closer look at our showroom, collections and finished spaces.</p>
         </div>

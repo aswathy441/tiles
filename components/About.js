@@ -38,7 +38,7 @@ function Count({ to, suffix = '' }) {
 }
 
 const Words = ({ text, base = 0 }) => text.split(' ').map((w, i) => (
-  <span className="ab-w" key={i}><span style={{ animationDelay: base + i * 90 + 'ms' }}>{w}</span></span>
+  <span className="ab-w" key={i}><span style={{ animationDelay: base + i * 90 + 'ms' }}>{w}</span>{' '}</span>
 ));
 
 const IcoMission = <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="18" /><circle cx="24" cy="24" r="11" /><circle cx="24" cy="24" r="4" /><path d="M24 24L40 8M34 8h6v6" /></svg>;
@@ -54,7 +54,7 @@ export default function About({ d }) {
         <img className="img ab-kb" src="/images/about.jpg" alt="" />
         <div className="ab-hcopy">
           <p className="ab-crumb"><a href="/">Home</a> <span>/</span> About Us</p>
-          <h1 className="serif"><Words text="Crafting Spaces" /><br /><em><Words text="Since 2009" base={250} /></em></h1>
+          <h1 className="serif"><Words text="About Unity Tiles" /></h1>
           <p className="ab-sub">Tiles · Adhesives · CP Fittings · Sanitaryware</p>
         </div>
         <div className="ab-tiles" aria-hidden>{Array.from({ length: 9 }, (_, i) => <i key={i} style={{ animationDelay: i * 120 + 'ms' }} />)}</div>

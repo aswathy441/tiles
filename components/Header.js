@@ -1,34 +1,55 @@
 'use client';
-import { useState } from 'react';
 
-/* ===== MENU LINKS — edit here, used by the header and footer on every page ===== */
+import { useState } from 'react';
+import FloatingContact from './FloatingContact';
+
+/* MENU LINKS: പേര്, link, പേജുകൾ അയക്കുന്ന active പേര് */
 export const NAV = [
-  ['Home', '/'],
-  ['About Us', '/about'],
-  ['Products', '/products'],
-  ['Brands', '/brands'],
-  ['Projects', '/projects'],
-  ['Gallery', '/gallery'],
-  ['Contact', '/contact']
+  ['Home', '/', 'Home'],
+  ['About', '/about', 'About Us'],
+  ['Branches'],
+  ['Products', '/products', 'Products'],
+  ['Brands', '/brands', 'Brands'],
+  ['Projects', '/projects', 'Projects'],
+  ['Contact us', '/contact', 'Contact']
 ];
 
 export default function Header({ d, active }) {
   const [menu, setMenu] = useState(false);
+
   return (
-    <header className="hdr">
-      <a href="/" className="logo" aria-label="Unity Tiles home">
-        <img src="/images/logo.png" alt="Unity Tiles" className="img logoimg" />
-      </a>
-      <nav className={menu ? 'open' : ''}>
-        {NAV.map(([n, h]) => (
-          <a key={n} href={h} className={n === active ? 'act' : ''} onClick={() => setMenu(false)}>{n}</a>
-        ))}
-      </nav>
-      <div className="hr">
-        <a className="phone" href={'tel:' + d.tel}>{d.phone}</a>
-        <a className="wa" aria-label="WhatsApp" href={'https://wa.me/' + d.whatsapp}>✆</a>
-        <button className="burger" aria-label="Menu" onClick={() => setMenu(!menu)}>☰</button>
-      </div>
-    </header>
+    <>
+      <header className="hdr">
+        <a href="/" className="logo" aria-label="Unity Tiles home">
+          <img src="/images/logo.png" alt="Unity Tiles" className="img logoimg" />
+        </a>
+
+        <nav className={menu ? 'open' : ''}>
+          {NAV.map(([n, h, a]) =>
+            h ? (
+              <a key={n} href={h} className={a === active ? 'act' : ''} onClick={() => setMenu(false)}>
+                {n}
+              </a>
+            ) : (
+              <div className="dd" key={n}>
+                <span className="dd-label" tabIndex={0}>
+                  Branches<span className="caret" aria-hidden="true">▾</span>
+                </span>
+                <div className="dd-menu">
+                  <a href="/locations/thrissur">Kodakara<small>Thrissur</small></a>
+                  <a href="/locations/palakkad">Erimayur<small>Palakkad</small></a>
+                </div>
+              </div>
+            )
+          )}
+        </nav>
+
+        <div className="hr">
+          <button className="burger" aria-label="Menu" onClick={() => setMenu(!menu)}>☰</button>
+        </div>
+      </header>
+
+      <FloatingContact />
+    </>
   );
 }

@@ -1,16 +1,16 @@
-import fs from 'fs';
-import path from 'path';
 import Gallery from '../../components/Gallery';
+import { getSite } from '../../lib/content';
 import './gallery.css';
 
 export const dynamic = 'force-dynamic';
 export const metadata = {
-  title: 'Gallery | Unity Tiles – Kodakara, Thrissur',
-  description: 'Explore gallery by Unity Tiles: tiles, CP fittings and sanitaryware in real homes and spaces.',
+  title: 'Tile Design Gallery: Moroccan & Stone | Unity Tiles',
+  description: 'See Moroccan, mosaic and natural stone look tile designs, and ask us about sizes and availability.',
+  keywords: ['modern home tile designs'],
   alternates: { canonical: '/gallery' }
 };
 
-export default function Page() {
-  const d = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'data/site.json'), 'utf8'));
+export default async function Page() {
+  const d = await getSite();
   return <Gallery d={d} />;
 }

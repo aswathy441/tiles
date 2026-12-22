@@ -10,7 +10,11 @@ export default function Footer() {
         <a href="/" className="logo light" aria-label="Unity Tiles home">
           <img className={'flogo' + (fb ? ' inv' : '')} src={fb ? '/images/logo.png' : '/images/logo-light.png'} alt="Unity Tiles" onError={() => setFb(true)} />
         </a>
-        <nav>{NAV.map(([n, h]) => <a key={n} href={h}>{n}</a>)}</nav>
+        <nav>
+          {[...NAV.filter(([, h]) => h), ['Gallery', '/gallery']].map(([n, h]) => (
+            <a key={n} href={h}>{n}</a>
+          ))}
+        </nav>
         <div className="soc">
           <a href="#" aria-label="Instagram">◎</a>
           <a href="#" aria-label="Facebook">f</a>

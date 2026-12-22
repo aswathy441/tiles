@@ -5,8 +5,9 @@ import './brands.css';
 
 export const dynamic = 'force-dynamic';
 export const metadata = {
-  title: 'Our Brands | Unity Tiles – Top Tile & Bathroom Brands',
-  description: 'Leading tile, adhesive, CP fitting and sanitaryware brands under one roof at Unity Tiles, Kodakara (Thrissur) and Erimayur (Palakkad).',
+  title: 'Tile & Bathware Brands: Kajaria, Somany | Unity Tiles',
+  description: 'Explore Kajaria, RAK Ceramics, Simpolo, Somany and Nitco products at Unity Tiles. Ask about current designs.',
+  keywords: ['Kajaria tiles Kerala', 'Somany tiles Kerala', 'RAK tiles Kerala', 'Kajaria tiles showroom near me'],
   alternates: { canonical: '/brands' }
 };
 

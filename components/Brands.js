@@ -72,9 +72,11 @@ export default function Brands({ d }) {
         <div className="br-hcopy">
           <p className="br-crumb"><a href="/">Home</a> <span>/</span> Brands</p>
           <h1 className="serif">
-            {['Top', 'Brands'].map((w, i) => <span className="br-w" key={w}><span style={{ animationDelay: i * 120 + 'ms' }}>{w}</span>{' '}</span>)}
-            <br />
-            {['Under', 'One', 'Roof'].map((w, i) => <span className="br-w gold" key={w}><span style={{ animationDelay: 300 + i * 120 + 'ms' }}>{w}</span>{' '}</span>)}
+            {['Brands', 'We', 'Stock'].map((w, i) => (
+              <span className={'br-w' + (i === 2 ? ' gold' : '')} key={w}>
+                <span style={{ animationDelay: i * 120 + 'ms' }}>{w}</span>{' '}
+              </span>
+            ))}
           </h1>
           <p className="br-sub">Trusted national and international names in tiles, adhesives, CP fittings and sanitaryware.</p>
         </div>
@@ -90,12 +92,12 @@ export default function Brands({ d }) {
         <img className="br-sbg" src="/images/Rectangle17.png" alt="" />
         <div className="br-bg" aria-hidden />
         <div className="wrap">
-        <R className="br-head">
-          <p className="eyebrow br-eye">OUR PARTNERS</p>
-          <h2 className="serif">Brands We Carry</h2>
-          <i className="br-bar" />
-        </R>
-        <div className="br-cards">{d.brands.map((b, k) => <Card key={b.name} b={b} k={k} d={d} on={k === spot} />)}</div>
+          <R className="br-head">
+            <p className="eyebrow br-eye">OUR PARTNERS</p>
+            <h2 className="serif">Brands We Carry</h2>
+            <i className="br-bar" />
+          </R>
+          <div className="br-cards">{d.brands.map((b, k) => <Card key={b.name} b={b} k={k} d={d} on={k === spot} />)}</div>
         </div>
       </section>
 
