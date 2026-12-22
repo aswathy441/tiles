@@ -236,12 +236,27 @@
   },
 
    "brands": [
-    {"name": "Kajaria", "logo": "/images/kajaria.png", "about": "Premium wall and floor tiles in a wide range of designs."},
-    {"name": "RAK Ceramics", "logo": "/images/rak_ceramics.png", "about": "International tiles and sanitaryware."},
-    {"name": "Simpolo", "logo": "/images/simpolo.png", "about": "Designer vitrified tiles and large slabs."},
-    {"name": "Somany", "logo": "/images/somany.png", "about": "Stylish tiles for every room."},
-    {"name": "Nitco", "logo": "/images/nitco.png", "about": "Tiles, marble and mosaic designs."}
-  ],
+  {"name":"Kajaria","logo":"/images/brands/Kajaria.png","about":"Premium wall and floor tiles in a wide range of designs."},
+  {"name":"RAK Ceramics","logo":"/images/brands/RAK_Ceramics.png","about":"International tiles and sanitaryware."},
+  {"name":"Somany","logo":"/images/brands/somany.png","about":"Stylish tiles for every room."},
+  {"name":"Nitco","logo":"/images//Nitco.png","about":"Tiles, marble and mosaic designs."},
+  {"name":"Varmora","logo":"/images/brands/varmora.png"},
+  {"name":"Weber","logo":"/images/brands/Weber.png"},
+  {"name":"Johnson","logo":"/images/brands/Johnson.png"},
+  {"name":"Johnson Bathrooms","logo":"/images/brands/Johnson_Bathrooms.png"},
+  {"name":"Johnson Endura","logo":"/images/brands/Johnson_Endura.png"},
+  {"name":"Oasis","logo":"/images/brands/Oasis.png"},
+  {"name":"Bonzer7 Tiles","logo":"/images/brands/Bonzer7_Tiles.png"},
+  {"name":"Pavit","logo":"/images/brands/Pavit.png"},
+  {"name":"Seron","logo":"/images/brands/Seron.png"},
+  {"name":"Grohe","logo":"/images/brands/Grohe.png"},
+  {"name":"American Standard","logo":"/images/brands/American_Standard.png"},
+  {"name":"Hindware Italian Collection","logo":"/images/brands/Hindware_Italian.png"},
+  {"name":"Häfele","logo":"/images/brands/Hafele.png"},
+  {"name":"Roff","logo":"/images/brands/Roff.png"},
+  {"name":"MYK Laticrete","logo":"/images/brands/MYK_Laticrete_Banner.png"},
+  {"name":"Kerakoll","logo":"/images/brands/Kerakoll.png"}
+],
 
   "why": [
     {"t": "Wide Brand Selection", "s": "Top national & international brands"},
