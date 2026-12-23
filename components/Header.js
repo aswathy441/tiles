@@ -4,15 +4,15 @@
 import { useState } from 'react';
 import FloatingContact from './FloatingContact';
 
-/* MENU LINKS */
+/* ===== MENU LINKS ===== */
 export const NAV = [
-  ['Home', '/', 'Home'],
-  ['About', '/about', 'About Us'],
-  ['Branches'],
-  ['Products', '/products', 'Products'],
-  ['Brands', '/brands', 'Brands'],
-  ['Projects', '/projects', 'Projects'],
-  ['Contact us', '/contact', 'Contact']
+  ['Home', '/'],
+  ['About Us', '/about'],
+  ['Products', '/products'],
+  ['Brands', '/brands'],
+  ['Projects', '/projects'],
+  ['Gallery', '/gallery'],
+  ['Contact', '/contact']
 ];
 
 export default function Header({ d, active }) {
@@ -30,45 +30,53 @@ export default function Header({ d, active }) {
         </a>
 
         <nav className={menu ? 'open' : ''}>
-          {NAV.map(([n, h, a]) =>
-            h ? (
+          {NAV.slice(0, 2).map(([n, h]) => (
+            <a
+              key={n}
+              href={h}
+              className={n === active ? 'act' : ''}
+              onClick={() => setMenu(false)}
+            >
+              {n}
+            </a>
+          ))}
+
+          {/* BRANCHES DROPDOWN */}
+          <div className="dd">
+            <span className="dd-label" tabIndex={0}>
+              Branches
+              <span className="caret" aria-hidden="true">▾</span>
+            </span>
+
+            <div className="dd-menu">
               <a
-                key={n}
-                href={h}
-                className={a === active ? 'act' : ''}
+                href="/locations/thrissur"
                 onClick={() => setMenu(false)}
               >
-                {n}
+                Kodakara
+                <small>Thrissur</small>
               </a>
-            ) : (
-              <div className="dd" key={n}>
-                <span className="dd-label" tabIndex={0}>
-                  Branches
-                  <span className="caret" aria-hidden="true">
-                    ▾
-                  </span>
-                </span>
 
-                <div className="dd-menu">
-                  <a
-                    href="/locations/thrissur"
-                    onClick={() => setMenu(false)}
-                  >
-                    Kodakara
-                    <small>Thrissur</small>
-                  </a>
+              <a
+                href="/locations/palakkad"
+                onClick={() => setMenu(false)}
+              >
+                Erimayur
+                <small>Palakkad</small>
+              </a>
+            </div>
+          </div>
 
-                  <a
-                    href="/locations/palakkad"
-                    onClick={() => setMenu(false)}
-                  >
-                    Erimayur
-                    <small>Palakkad</small>
-                  </a>
-                </div>
-              </div>
-            )
-          )}
+          {NAV.slice(2).map(([n, h]) => (
+            <a
+              key={n}
+              href={h}
+              className={n === active ? 'act' : ''}
+              onClick={() => setMenu(false)}
+            >
+              {n}
+            </a>
+          ))}
         </nav>
 
         <div className="hr">
@@ -83,8 +91,7 @@ export default function Header({ d, active }) {
         </div>
       </header>
 
-      {/* Floating WhatsApp + Call buttons */}
-      <FloatingContact />
+      <FloatingContact d={d} />
     </>
   );
 }
